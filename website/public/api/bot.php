@@ -4,7 +4,7 @@
  * are routed here by /.htaccess (user-agent match). This script serves exactly the same static file as Apache would,
  * then appends one JSON line to ~/botlogs/YYYY-MM.log (outside www/, never public).
  * ~/ci/bin/ai-crawlers (Mac mini) downloads these logs every night and sends them to Matomo (site 2, "Crawlers").
- * Must stay PHP 7.4-compatible (hosting version). Humans never go through this file. Images, CSS, JS and PDFs are always served directly.
+ * Hosting: PHP 8.3 since 2026-12-12 (was 7.4; .ovhconfig in the hosting home). Code stays 7.4-compatible. Humans never go through this file. Images, CSS, JS and PDFs are always served directly.
  */
 
 declare(strict_types=1);
@@ -26,7 +26,7 @@ $file = $root . $path;
 if (is_dir($file)) $file = rtrim($file, '/') . '/index.html';
 $real = realpath($file);
 $ext = $real ? strtolower(pathinfo($real, PATHINFO_EXTENSION)) : '';
-// PHP 7.4 on the OVH hosting (.ovhconfig): no str_starts_with.
+// Kept PHP 7.4-compatible (no str_starts_with) in case the hosting version is rolled back.
 $startsWith = static function (string $s, string $prefix): bool { return strncmp($s, $prefix, strlen($prefix)) === 0; };
 $ok = $real !== false && is_file($real) && $startsWith($real, $root . DIRECTORY_SEPARATOR)
     && !$startsWith($real, $root . DIRECTORY_SEPARATOR . 'api' . DIRECTORY_SEPARATOR) && isset(TYPES[$ext]);
