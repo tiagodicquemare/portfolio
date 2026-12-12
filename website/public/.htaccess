@@ -1,0 +1,8 @@
+# Single canonical host: www -> apex, http -> https (permanent).
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.dicquemare-solution\.fr$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://dicquemare-solution.fr/$1 [R=301,L]
+
+# Permanent redirects for renamed pages (keep old links and search/AI indexes working).
+Redirect 301 /realisations/mj-fleet-app-terrain-seramm-marseille/ https://dicquemare-solution.fr/realisations/mj-fleet-app-terrain-assainissement/

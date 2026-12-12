@@ -1,0 +1,109 @@
+---
+// Case study page, French (/realisations/<slug>/) and English (/en/work/<slug>/). Content: src/data/projects.ts (p.en for English).
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Content from '../layouts/Content.astro';
+import { BUSINESS, SITE } from '../data/business';
+import { projects, type Project } from '../data/projects';
+
+interface Props {
+  p: Project;
+  lang: 'fr' | 'en';
+}
+const { p, lang } = Astro.props;
+const en = lang === 'en';
+const casePath = (slug: string, l = lang) => (l === 'en' ? `/en/work/${slug}/` : `/realisations/${slug}/`);
+const path = casePath(p.slug);
+const url = `${SITE}${path}`;
+const c = en ? { ...p, ...p.en } : p; // localized fields
+const home = en ? '/en/' : '/';
+const t = en
+  ? { back: 'All work', cta: 'A similar project? Let’s talk', project: 'The project', role: 'Role', period: 'Period', stack: 'Stack', basedLabel: 'Based in', based: 'Marseille, France · remote across France, Europe & Canada', more: 'More work', moreTitle: 'Other apps in production', home: 'Home', work: 'Work', suffix: 'AI-native mobile developer in Marseille, France' }
+  : { back: 'Toutes les réalisations', cta: 'Un projet similaire ? Parlons-en', project: 'Le projet', role: 'Rôle', period: 'Période', stack: 'Stack', basedLabel: 'Basé à', based: 'Marseille · missions partout en France et au Canada', more: 'Autres réalisations', moreTitle: "D'autres apps en production", home: 'Accueil', work: 'Réalisations', suffix: 'développeur mobile AI-native à Marseille' };
+const title = `${c.title} — ${p.client.split(' · ')[0]} | ${BUSINESS.name}, ${t.suffix}`;
+const others = projects.filter((x) => x.slug !== p.slug);
+const stores = [p.stores.appStore, p.stores.playStore].filter((x): x is string => !!x);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      '@id': `${url}#case`,
+      name: c.title,
+      headline: c.title,
+      description: c.summary,
+      url,
+      inLanguage: en ? 'en' : 'fr-FR',
+      keywords: c.tags.join(', '),
+      author: { '@id': `${SITE}/#tiago` },
+      creator: { '@id': `${SITE}/#business` },
+      about: { '@type': 'SoftwareApplication', name: p.client.split(' · ').slice(0, 2).join(' · '), operatingSystem: 'iOS, Android', applicationCategory: 'MobileApplication', ...(stores.length ? { url: stores[0], sameAs: stores } : {}) },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${home}` },
+        { '@type': 'ListItem', position: 2, name: t.work, item: `${SITE}${home}#realisations` },
+        { '@type': 'ListItem', position: 3, name: c.title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Content title={title} description={c.summary} path={path} lang={lang} alternates={{ fr: casePath(p.slug, 'fr'), en: casePath(p.slug, 'en') }} jsonLd={jsonLd} ogType="article">
+  <section class="section dark case-hero">
+    <div class="wrap case-hero__grid">
+      <div class="case-hero__copy">
+        <a class="case-hero__back mono-s" href={`${home}#realisations`}><Icon name="arrow-right" size={14} /> {t.back}</a>
+        <span class="eyebrow">{p.client}</span>
+        <h1 class="h2">{c.title}</h1>
+        <p class="lead muted-dark">{c.summary}</p>
+        <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
+        <div class="case__metrics">{c.metrics.map(([v, l]) => <div><strong>{v}</strong><span class="mono-s">{l}</span></div>)}</div>
+        <div class="row">
+          <a class="btn btn--accent" href={BUSINESS.calendly} target="_blank" rel="noopener" data-calendly>{t.cta} <Icon name="arrow-right" size={18} /></a>
+        </div>
+        <div class="row store-links">
+          {p.stores.appStore && <a class="btn btn--ghost-dark" href={p.stores.appStore} target="_blank" rel="noopener"><Icon name="download" size={16} /> App Store</a>}
+          {p.stores.playStore && <a class="btn btn--ghost-dark" href={p.stores.playStore} target="_blank" rel="noopener"><Icon name="download" size={16} /> Google Play</a>}
+        </div>
+      </div>
+      <div class="case-gallery" style={`background:${p.accent}`}>
+        {p.shots.map((shot, i) => (
+          <Image src={shot} alt={`${c.shotsAlt} (${i + 1}/${p.shots.length})`} widths={[220, 330, 440]} sizes="220px" loading={i < 2 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface case-detail">
+    <div class="wrap case-detail__grid">
+      <div class="case-detail__body">
+        <h2 class="h3">{t.project}</h2>
+        {c.body.map((para) => <p>{para}</p>)}
+      </div>
+      <aside class="case-detail__facts">
+        <div><span class="eyebrow">{t.role}</span><p>{c.role}</p></div>
+        <div><span class="eyebrow">{t.period}</span><p>{c.period}</p></div>
+        <div><span class="eyebrow">{t.stack}</span><p>{c.stack}</p></div>
+        <div><span class="eyebrow">{t.basedLabel}</span><p>{t.based}</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section dark case-more">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow">{t.more}</span>
+        <h2 class="h3">{t.moreTitle}</h2>
+      </div>
+      <ul class="case-more__list">
+        {others.map((o) => (
+          <li><a href={casePath(o.slug)}><span class="mono-s">{o.client}</span><strong>{en ? o.en.title : o.title}</strong><Icon name="arrow-right" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Content>

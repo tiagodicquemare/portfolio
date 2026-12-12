@@ -1,0 +1,12 @@
+---
+// English case study: /en/work/<slug>/ (same layout as the French one, content from p.en in src/data/projects.ts).
+import CaseStudy from '../../../components/CaseStudy.astro';
+import { projects, type Project } from '../../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+---
+
+<CaseStudy p={p} lang="en" />

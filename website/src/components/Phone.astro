@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import mj1 from '../assets/mjfleet-1.png';
+import mj2 from '../assets/mjfleet-2.png';
+import mj3 from '../assets/mjfleet-3.png';
+import mjMap from '../assets/mjfleet-map.png';
+import tiago from '../assets/tiago.png';
+import { home, type HomeLang } from '../i18n/home';
+
+export type ScreenName = 'release' | 'notifs' | 'qa' | 'work' | 'booking';
+
+interface Props {
+  /** Screens rendered inside the phone. Several = stacked, the active one is chosen by `data-screen` on the phone. */
+  screens: ScreenName[];
+  active?: ScreenName;
+  class?: string;
+  /** Hide from assistive tech (decorative duplicates). */
+  decorative?: boolean;
+  /** Real app screenshots shown (and cycled) on the 'work' screen. Defaults to MJ Fleet. */
+  shots?: ImageMetadata[];
+  shotsAlt?: string;
+  /** Language of the texts shown in the phone screens. */
+  lang?: HomeLang;
+}
+
+const {
+  screens,
+  active = screens[0],
+  class: className = '',
+  decorative = false,
+  shots = [mj1, mjMap, mj2, mj3],
+  shotsAlt,
+  lang = 'fr',
+} = Astro.props;
+const t = home[lang].phone;
+const has = (s: ScreenName) => screens.includes(s);
+---
+
+<div class={`phone ${className}`} data-screen={active} aria-hidden={decorative ? 'true' : undefined}>
+  <div class="phone__screen">
+    {
+      has('release') && (
+        <div class="screen screen--release" data-name="release">
+          <div class="scr-top">
+            <span class="scr-title">Releases</span>
+            <span class="mini-pill"><i class="dot dot--ok" />Live</span>
+          </div>
+          <div class="release-card">
+            <span class="eyebrow eyebrow--muted">{t.appVersion}</span>
+            <strong>{t.live}</strong>
+            <span class="bar"><span /></span>
+            <span class="mono-s">Play Store 100 % · App Store ✓</span>
+          </div>
+          <ul class="pipeline">
+            {t.pipeline.map(([l, m]) => (
+              <li>
+                <span class="tick"><Icon name="check" size={12} /></span>
+                <span class="pl-label">{l}</span>
+                <span class="mono-s">{m}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mono-s center muted">{t.next}</p>
+        </div>
+      )
+    }
+    {
+      has('notifs') && (
+        <div class="screen screen--notifs" data-name="notifs">
+          <span class="lock-date">{t.lockDate}</span>
+          <span class="lock-time">9:41</span>
+          <ul class="notifs">
+            {t.notifs.map(([a, b], i) => (
+              <li style={`--i:${i}`}>
+                <strong>{a}</strong>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {
+      has('qa') && (
+        <div class="screen screen--qa" data-name="qa">
+          <div class="qa-head">
+            <span class="qa-bot"><Icon name="bot" size={22} /></span>
+            <div>
+              <strong>QA agent</strong>
+              <span class="mono-s muted-dark">{t.qaRun}</span>
+            </div>
+          </div>
+          <div class="qa-devices"><span>Android</span><span>iOS</span></div>
+          <ul class="qa-flows">
+            {t.flows.map(
+              (l, i) => (
+                <li style={`--i:${i}`}>
+                  <span>{l}</span>
+                  <span class="qa-ok"><Icon name="check" size={16} /></span>
+                  <span class="qa-run mono-s">{t.running}</span>
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      )
+    }
+    {
+      has('work') && (
+        <div class="screen screen--work" data-name="work">
+          {shots.map((src, i) => (
+            <Image src={src} alt={i === 0 && !decorative ? (shotsAlt ?? t.shotsAlt) : ''} widths={[280, 560]} sizes="280px" class={`shot ${i === 0 ? 'is-on' : ''}`} loading="lazy" />
+          ))}
+        </div>
+      )
+    }
+    {
+      has('booking') && (
+        <div class="screen screen--booking" data-name="booking">
+          <Image src={tiago} alt="" width={112} height={112} class="bk-avatar" />
+          <strong class="scr-title">{t.call}</strong>
+          <span class="mono-s muted">{t.callSub}</span>
+          <div class="bk-days">
+            {t.days.map(([d, n], i) => (
+              <span class={i === 2 ? 'on' : ''}><small>{d}</small>{n}</span>
+            ))}
+          </div>
+          <div class="bk-slots">
+            {['09:30', '11:00', '14:30', '16:00'].map((t, i) => (
+              <button type="button" class={i === 1 ? 'on' : ''} data-calendly tabindex="-1">{t}</button>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+  <span class="phone__island"></span>
+  <span class="phone__button"></span>
+</div>
