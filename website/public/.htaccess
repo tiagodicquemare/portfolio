@@ -4,5 +4,12 @@ RewriteCond %{HTTP_HOST} ^www\.dicquemare-solution\.fr$ [NC,OR]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://dicquemare-solution.fr/$1 [R=301,L]
 
+# AI assistants and search engines: pages are served through /api/bot.php, which serves the same file and logs the
+# visit (~/botlogs, read nightly by ~/ci/bin/ai-crawlers). Assets and humans are never affected.
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|Googlebot|bingbot|Applebot|CCBot|Meta-ExternalAgent|MistralAI-User|DuckAssistBot|Amazonbot|Bytespider) [NC]
+RewriteCond %{REQUEST_URI} !^/(api|_astro|cv)/
+RewriteCond %{REQUEST_URI} !\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|woff2?|pdf|json)$ [NC]
+RewriteRule ^(.*)$ /api/bot.php?p=$1 [L,QSA]
+
 # Permanent redirects for renamed pages (keep old links and search/AI indexes working).
 Redirect 301 /realisations/mj-fleet-app-terrain-seramm-marseille/ https://dicquemare-solution.fr/realisations/mj-fleet-app-terrain-assainissement/
