@@ -94,7 +94,7 @@ const links = footerLinks(lang);
         ))}
       </div>
       <div class="wrap footer__bottom mono-s muted-dark">
-        <span>© 2026 {BUSINESS.name} · {en ? 'AI-native mobile developer in Marseille, France' : BUSINESS.tagline}</span>
+        <span>© 2026 {BUSINESS.name} · {en ? 'AI-native mobile developer in Marseille, France' : BUSINESS.tagline} · <a href={en ? '/en/legal-notice/' : '/mentions-legales/'}>{en ? 'Legal notice' : 'Mentions légales'}</a></span>
         <address class="footer__address">{fullAddress} · <a href={`tel:${BUSINESS.phoneE164}`}>{BUSINESS.phone}</a> · <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></address>
       </div>
     </footer>

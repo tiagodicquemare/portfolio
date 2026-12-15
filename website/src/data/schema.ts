@@ -1,5 +1,5 @@
 // JSON-LD (schema.org) graph: the business, its founder, the website and its offers. Read by search engines and AI assistants.
-import { BUSINESS, PRICES, SHOW_PRICES, SITE } from './business';
+import { BUSINESS, LEGAL, PRICES, SHOW_PRICES, SITE } from './business';
 
 const ORG = `${SITE}/#business`;
 const PERSON = `${SITE}/#tiago`;
@@ -16,6 +16,10 @@ export function businessGraph({ description, offers, faq }: { description: strin
         '@type': 'ProfessionalService',
         '@id': ORG,
         name: BUSINESS.name,
+        legalName: LEGAL.legalName,
+        vatID: LEGAL.vat,
+        taxID: LEGAL.siren.replace(/ /g, ''),
+        identifier: [{ '@type': 'PropertyValue', propertyID: 'SIREN', value: LEGAL.siren.replace(/ /g, '') }, { '@type': 'PropertyValue', propertyID: 'SIRET', value: LEGAL.siret.replace(/ /g, '') }],
         alternateName: `${BUSINESS.name} — ${BUSINESS.founder}`,
         slogan: BUSINESS.tagline,
         description,

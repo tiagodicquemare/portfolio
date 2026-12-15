@@ -33,4 +33,27 @@ export const PRICES = {
   Rescue: { amount: 800, unit: '', label: 'Audit à partir de 800 € HT' },
 } as const;
 
+/** Legal facts (registre / INSEE, checked on societe.com 2026-12-15). Shown on /mentions-legales/ and /en/legal-notice/.
+ *  The full street address is ONLY on the legal pages (required by law and by directories such as La Fabrique du Net);
+ *  everywhere else the site keeps the neighbourhood-level address above. */
+export const LEGAL = {
+  legalName: 'DICQUEMARE SOLUTION',
+  form: 'SARL (société à responsabilité limitée)',
+  formEn: 'SARL (French limited liability company)',
+  capital: '1 000 €',
+  siren: '903 261 253',
+  siret: '903 261 253 00012',
+  rcs: 'RCS Marseille 903 261 253',
+  vat: 'FR16903261253',
+  naf: '6202A (Conseil en systèmes et logiciels informatiques)',
+  nafEn: '6202A (IT systems and software consultancy)',
+  street: '693 avenue de Mazargues, Saint Germain B',
+  postalCode: '13009',
+  city: 'Marseille',
+  director: 'Tiago Dicquemare, gérant',
+  directorEn: 'Tiago Dicquemare, managing director',
+  host: { name: 'OVH SAS', address: '2 rue Kellermann, 59100 Roubaix, France', phone: '+33 9 72 10 10 07', url: 'https://www.ovhcloud.com' },
+} as const;
+export const legalAddress = `${LEGAL.street}, ${LEGAL.postalCode} ${LEGAL.city}`;
+
 export const fullAddress = `${BUSINESS.address.district}, ${BUSINESS.address.postalCode} ${BUSINESS.address.city}`;

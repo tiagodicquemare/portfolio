@@ -1749,3 +1749,9 @@ a.pill {
 a.pill:hover {
   text-decoration: underline;
 }
+
+/* Legal notice: key/value list */
+.legal-list{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:.5rem 1.5rem;margin:0}
+.legal-list dt{font-weight:600}
+.legal-list dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:600px){.legal-list{grid-template-columns:minmax(0,1fr)}.legal-list dd{margin-bottom:.5rem}}

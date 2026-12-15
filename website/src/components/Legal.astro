@@ -1,0 +1,87 @@
+---
+// Mentions légales / legal notice (FR /mentions-legales/, EN /en/legal-notice/). Facts come from LEGAL in data/business.ts.
+// Required by French law (LCEN art. 6) and checked by directories (La Fabrique du Net: company name, SIREN, street address).
+import Content from '../layouts/Content.astro';
+import { BUSINESS, LEGAL, SITE, legalAddress } from '../data/business';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const path = en ? '/en/legal-notice/' : '/mentions-legales/';
+const title = en ? 'Legal notice | Dicquemare Solution' : 'Mentions légales | Dicquemare Solution';
+const description = en
+  ? 'Legal notice of dicquemare-solution.fr: Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Publisher, hosting and privacy.'
+  : 'Mentions légales de dicquemare-solution.fr : Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Éditeur, hébergeur et données personnelles.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: en ? 'Legal notice' : 'Mentions légales',
+  url: `${SITE}${path}`,
+  inLanguage: en ? 'en' : 'fr-FR',
+  about: {
+    '@type': 'Organization', '@id': `${SITE}/#business`, name: BUSINESS.name, legalName: LEGAL.legalName,
+    taxID: LEGAL.siren.replace(/ /g, ''), vatID: LEGAL.vat,
+    address: { '@type': 'PostalAddress', streetAddress: LEGAL.street, postalCode: LEGAL.postalCode, addressLocality: LEGAL.city, addressCountry: 'FR' },
+  },
+};
+const company: [string, string][] = en
+  ? [['Company name', LEGAL.legalName], ['Trading name', BUSINESS.name], ['Legal form', LEGAL.formEn], ['Share capital', LEGAL.capital], ['Registered office', legalAddress + ', France'],
+     ['SIREN', LEGAL.siren], ['SIRET (head office)', LEGAL.siret], ['Trade register', LEGAL.rcs], ['EU VAT number', LEGAL.vat], ['NAF / APE code', LEGAL.nafEn],
+     ['Publication director', LEGAL.directorEn], ['Email', BUSINESS.email], ['Phone', BUSINESS.phone]]
+  : [['Raison sociale', LEGAL.legalName], ['Nom commercial', BUSINESS.name], ['Forme juridique', LEGAL.form], ['Capital social', LEGAL.capital], ['Siège social', legalAddress],
+     ['SIREN', LEGAL.siren], ['SIRET (siège)', LEGAL.siret], ['Immatriculation', LEGAL.rcs], ['TVA intracommunautaire', LEGAL.vat], ['Code NAF / APE', LEGAL.naf],
+     ['Directeur de la publication', LEGAL.director], ['E-mail', BUSINESS.email], ['Téléphone', BUSINESS.phone]];
+---
+
+<Content title={title} description={description} path={path} lang={lang} alternates={{ fr: '/mentions-legales/', en: '/en/legal-notice/' }} jsonLd={jsonLd}>
+  <section class="section dark case-hero content-hero">
+    <div class="wrap content-hero__inner">
+      <span class="eyebrow">{en ? 'Legal' : 'Informations légales'}</span>
+      <h1 class="h2">{en ? 'Legal notice' : 'Mentions légales'}</h1>
+      <p class="lead muted-dark">{en
+        ? `dicquemare-solution.fr is published by ${LEGAL.legalName}, a SARL registered in Marseille (SIREN ${LEGAL.siren}), whose registered office is at ${legalAddress}, France.`
+        : `Le site dicquemare-solution.fr est édité par ${LEGAL.legalName}, SARL immatriculée à Marseille (SIREN ${LEGAL.siren}), dont le siège social est situé ${legalAddress}.`}</p>
+    </div>
+  </section>
+  <section class="section surface content-body">
+    <div class="wrap content-body__inner">
+      <section class="content-section">
+        <h2 class="h3">{en ? 'Publisher' : 'Éditeur du site'}</h2>
+        <dl class="legal-list">
+          {company.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'E-mail' || k === 'Email' ? <a href={`mailto:${v}`}>{v}</a> : k === 'Téléphone' || k === 'Phone' ? <a href={`tel:${BUSINESS.phoneE164}`}>{v}</a> : v}</dd></>))}
+        </dl>
+      </section>
+      <section class="content-section">
+        <h2 class="h3">{en ? 'Hosting' : 'Hébergement'}</h2>
+        <p>{LEGAL.host.name}, {LEGAL.host.address}. {en ? 'Phone' : 'Téléphone'} : {LEGAL.host.phone}. <a href={LEGAL.host.url} rel="noopener">{LEGAL.host.url.replace('https://', '')}</a></p>
+        <p>{en
+          ? 'Audience statistics are measured with Matomo, self-hosted by Dicquemare Solution on an OVHcloud server in France.'
+          : "La mesure d'audience est réalisée avec Matomo, auto-hébergé par Dicquemare Solution sur un serveur OVHcloud situé en France."}</p>
+      </section>
+      <section class="content-section">
+        <h2 class="h3">{en ? 'Personal data and cookies' : 'Données personnelles et cookies'}</h2>
+        {en ? (
+          <ul class="content-list">
+            <li>The contact form sends your name, company, email, phone, project type and message by email to Dicquemare Solution. They are used only to answer your request and are never sold or shared.</li>
+            <li>Audience measurement (Matomo) runs without cookies and with anonymised IP addresses. No advertising tracker is used.</li>
+            <li>Booking a call opens Calendly, which has its own privacy policy.</li>
+            <li>Under the GDPR you can access, correct or delete your data by writing to <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>. You can also lodge a complaint with the CNIL (cnil.fr).</li>
+          </ul>
+        ) : (
+          <ul class="content-list">
+            <li>Le formulaire de contact transmet par e-mail à Dicquemare Solution votre nom, votre société, votre e-mail, votre téléphone, le type de projet et votre message. Ces données servent uniquement à répondre à votre demande et ne sont ni vendues ni cédées.</li>
+            <li>La mesure d'audience (Matomo) fonctionne sans cookie et avec des adresses IP anonymisées. Aucun traceur publicitaire n'est utilisé.</li>
+            <li>La prise de rendez-vous ouvre Calendly, qui applique sa propre politique de confidentialité.</li>
+            <li>Conformément au RGPD, vous pouvez accéder à vos données, les rectifier ou les supprimer en écrivant à <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</li>
+          </ul>
+        )}
+      </section>
+      <section class="content-section">
+        <h2 class="h3">{en ? 'Intellectual property' : 'Propriété intellectuelle'}</h2>
+        <p>{en
+          ? 'Texts, design and photos of this site belong to Dicquemare Solution. App screenshots and brand names belong to their respective owners and are shown with their agreement as project references.'
+          : 'Les textes, le design et les photos de ce site appartiennent à Dicquemare Solution. Les captures d’applications et les marques citées appartiennent à leurs propriétaires respectifs et sont présentées comme références de projets.'}</p>
+      </section>
+    </div>
+  </section>
+</Content>

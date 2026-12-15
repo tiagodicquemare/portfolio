@@ -431,7 +431,7 @@ const expertise = en ? footerLinks('en')[0].links : footerLinks('fr')[0].links.c
         <div><span class="eyebrow eyebrow--muted">{t.footer.resources}</span><a href={CV_FR} target="_blank" rel="noopener" hreflang="fr">{t.footer.cvFr}</a><a href={CV} target="_blank" rel="noopener" hreflang="en">{t.footer.cvEn}</a>{en ? <a href="/" hreflang="fr">Version française</a> : <a href="/en/" hreflang="en">English version</a>}</div>
       </div>
       <div class="wrap footer__bottom mono-s muted-dark">
-        <span>© 2026 Dicquemare Solution</span><span>{t.footer.credit}</span>
+        <span>© 2026 Dicquemare Solution · <a href={en ? '/en/legal-notice/' : '/mentions-legales/'}>{en ? 'Legal notice' : 'Mentions légales'}</a></span><span>{t.footer.credit}</span>
       </div>
     </footer>
 

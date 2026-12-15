@@ -574,13 +574,13 @@ export function footerLinks(lang: 'fr' | 'en') {
   if (lang === 'en')
     return [
       { title: 'Offers', links: [['Launch: new app', '/en/offers/launch/'], ['Run: maintenance', '/en/offers/run/'], ['Rescue: audit & takeover', '/en/offers/rescue/']] as [string, string][] },
-      { title: 'Site', links: [['Home (English)', '/en/'], ['Version française', '/'], ['Work', '/en/#realisations']] as [string, string][] },
+      { title: 'Site', links: [['Home (English)', '/en/'], ['Version française', '/'], ['Work', '/en/#realisations'], ['Legal notice', '/en/legal-notice/']] as [string, string][] },
       { title: 'Work', links: projects.map((p) => [p.en.title, `/en/work/${p.slug}/`] as [string, string]) },
     ];
   return [
     { title: 'Expertises', links: [['Développeur mobile à Marseille', '/developpeur-mobile-marseille/'], ['Développeur Flutter freelance', '/developpeur-flutter-freelance/'], ['Développeur Android Kotlin', '/developpeur-android-kotlin/'], ['Développeur iOS', '/developpeur-ios/']] as [string, string][] },
     { title: 'Offres', links: [['Launch : créer une app', '/offres/launch/'], ['Run : maintenance', '/offres/run/'], ['Rescue : audit et reprise', '/offres/rescue/']] as [string, string][] },
     { title: 'Guides', links: [...guides.map((g) => [g.h1, g.path] as [string, string]), ['Tous les guides', '/guides/']] },
-    { title: 'Site', links: [['Accueil', '/'], ['Réalisations', '/#realisations'], ['English version', '/en/']] as [string, string][] },
+    { title: 'Site', links: [['Accueil', '/'], ['Réalisations', '/#realisations'], ['English version', '/en/'], ['Mentions légales', '/mentions-legales/']] as [string, string][] },
   ];
 }

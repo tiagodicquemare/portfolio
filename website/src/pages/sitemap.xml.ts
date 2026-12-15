@@ -11,6 +11,8 @@ const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/guides/', priority: 0.6, changefreq: 'monthly' },
   ...projects.map((p) => ({ path: `/realisations/${p.slug}/`, priority: 0.8, changefreq: 'monthly' })),
   ...projects.map((p) => ({ path: `/en/work/${p.slug}/`, priority: 0.6, changefreq: 'monthly' })),
+  { path: '/mentions-legales/', priority: 0.2, changefreq: 'yearly' },
+  { path: '/en/legal-notice/', priority: 0.1, changefreq: 'yearly' },
   { path: '/llms.txt', priority: 0.3, changefreq: 'monthly' },
 ];
 
