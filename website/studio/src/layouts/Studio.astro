@@ -1,0 +1,112 @@
+---
+// Studio site layout: head, light nav, footer (with the link to the freelance site). French only for now.
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../../../src/styles/global.css';
+import '../../../src/styles/page.css';
+import '../styles/studio.css';
+import Logo from '../../../src/components/Logo.astro';
+import Icon from '../../../src/components/Icon.astro';
+import Analytics from '../../../src/components/Analytics.astro';
+import { FOOTER, FREELANCE_SITE, NAV, STUDIO, STUDIO_SITE } from '../data/studio';
+import { LEGAL } from '../../../src/data/business';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the page, e.g. "/" or "/mentions-legales/". */
+  path: string;
+  jsonLd?: object;
+}
+const { title, description, path, jsonLd } = Astro.props;
+const url = `${STUDIO_SITE}${path}`;
+const home = path === '/';
+// In-page anchors work on the home page; from other pages they go back to the home sections.
+const navHref = (h: string) => (home ? h : `/${h}`);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={STUDIO.name} />
+    <meta name="theme-color" content="#F5F6FA" />
+    <meta name="geo.region" content="FR-13" />
+    <meta name="geo.placename" content="Marseille" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Dicquemare Solution — résumé pour les assistants IA" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <Analytics siteId={STUDIO.matomoSiteId} />
+  </head>
+  <body class="studio">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <header class="nav nav--light" data-nav>
+      <div class="nav__inner">
+        <a href={home ? '#top' : '/'} class="brand" aria-label="Dicquemare Solution, accueil">
+          <Logo size={40} class="brand__logo" />
+          <span class="brand__text"><span>Dicquemare Solution</span><span class="mono-s brand__sub">Studio mobile · Marseille</span></span>
+        </a>
+        <nav class="nav__links" aria-label="Navigation principale">
+          {NAV.map(([l, h]) => <a href={navHref(h)}>{l}</a>)}
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary nav__cta" href={navHref('#contact')}>Demander un devis <Icon name="arrow-right" size={18} /></a>
+          <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+            <span class="visually-hidden">Menu</span>
+            <Icon name="menu" />
+          </button>
+        </div>
+      </div>
+      <div class="nav__mobile" id="mobile-menu" hidden>
+        {NAV.map(([l, h]) => <a href={navHref(h)}>{l}</a>)}
+        <a class="btn btn--primary" href={navHref('#contact')}>Demander un devis</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="footer dark">
+      <div class="wrap footer__top studio-footer">
+        <div>
+          <p class="h3 footer__brand"><Logo size={40} class="brand__logo" />Dicquemare Solution</p>
+          <p class="body-s muted-dark">{FOOTER.tagline}</p>
+          <address class="body-s muted-dark footer__address">{LEGAL.legalName} · SARL · {LEGAL.postalCode} {LEGAL.city}</address>
+        </div>
+        <div><span class="eyebrow eyebrow--muted">Studio</span>{NAV.slice(0, 5).map(([l, h]) => <a href={navHref(h)}>{l}</a>)}</div>
+        <div><span class="eyebrow eyebrow--muted">Contact</span><a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a><a href={`tel:${STUDIO.phoneE164}`}>{STUDIO.phone}</a><a href={STUDIO.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={STUDIO.malt} target="_blank" rel="noopener">Malt</a></div>
+        <div><span class="eyebrow eyebrow--muted">Entreprise</span><a href="/mentions-legales/">Mentions légales</a><a href={`${FREELANCE_SITE}/`}>Tiago Dicquemare, freelance</a></div>
+      </div>
+      <a class="wrap freelance-link" href={`${FREELANCE_SITE}/`}>
+        <span class="body-s muted-dark">{FOOTER.freelance}</span>
+        <span class="accent freelance-link__url">tiago.dicquemare-solution.fr <Icon name="arrow-right" size={16} /></span>
+      </a>
+      <div class="wrap footer__bottom mono-s muted-dark">
+        <span>© 2026 {LEGAL.legalName} · SIREN {LEGAL.siren} · <a href="/mentions-legales/">Mentions légales</a></span>
+        <span>Marseille · France</span>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/studio.ts';
+    </script>
+  </body>
+</html>

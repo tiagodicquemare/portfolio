@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import Content from '../layouts/Content.astro';
 import Icon from '../components/Icon.astro';
-import { BUSINESS, PRICES, SITE } from '../data/business';
+import { BUSINESS, PRICES, SITE, ORG_ID } from '../data/business';
 import { pages, type Page } from '../data/pages';
 import { projects } from '../data/projects';
 
@@ -36,7 +36,7 @@ const main =
         datePublished: p.date,
         dateModified: p.date,
         author: { '@id': `${SITE}/#tiago` },
-        publisher: { '@id': `${SITE}/#business` },
+        publisher: { '@id': ORG_ID },
       }
     : {
         '@type': 'Service',
@@ -45,7 +45,7 @@ const main =
         description: p.summary,
         url,
         serviceType: p.serviceType,
-        provider: { '@id': `${SITE}/#business` },
+        provider: { '@id': ORG_ID },
         areaServed: [{ '@type': 'City', name: 'Marseille' }, { '@type': 'City', name: 'Aix-en-Provence' }, { '@type': 'Country', name: 'France' }],
         ...(price
           ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: price.amount, priceSpecification: { '@type': price.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: price.amount, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(price.unit ? { unitCode: price.unit } : {}) } } }

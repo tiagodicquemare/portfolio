@@ -36,7 +36,7 @@ $status = $ok ? 200 : 404;
 $logDir = dirname($root) . '/botlogs';
 if (!is_dir($logDir)) @mkdir($logDir, 0700, true);
 @file_put_contents($logDir . '/' . gmdate('Y-m') . '.log', json_encode([
-    't' => gmdate('c'), 'bot' => $bot, 'path' => substr($path, 0, 300), 'status' => $status, 'ua' => substr($ua, 0, 250),
+    't' => gmdate('c'), 'host' => substr((string)($_SERVER['HTTP_HOST'] ?? ''), 0, 100), 'bot' => $bot, 'path' => substr($path, 0, 300), 'status' => $status, 'ua' => substr($ua, 0, 250),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
 if (!$ok) {

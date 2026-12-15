@@ -2,7 +2,7 @@
 // Mentions légales / legal notice (FR /mentions-legales/, EN /en/legal-notice/). Facts come from LEGAL in data/business.ts.
 // Required by French law (LCEN art. 6) and checked by directories (La Fabrique du Net: company name, SIREN, street address).
 import Content from '../layouts/Content.astro';
-import { BUSINESS, LEGAL, SITE, legalAddress } from '../data/business';
+import { BUSINESS, LEGAL, SITE, legalAddress, ORG_ID } from '../data/business';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
@@ -10,8 +10,8 @@ const en = lang === 'en';
 const path = en ? '/en/legal-notice/' : '/mentions-legales/';
 const title = en ? 'Legal notice | Dicquemare Solution' : 'Mentions légales | Dicquemare Solution';
 const description = en
-  ? 'Legal notice of dicquemare-solution.fr: Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Publisher, hosting and privacy.'
-  : 'Mentions légales de dicquemare-solution.fr : Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Éditeur, hébergeur et données personnelles.';
+  ? 'Legal notice of tiago.dicquemare-solution.fr: Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Publisher, hosting and privacy.'
+  : 'Mentions légales de tiago.dicquemare-solution.fr : Dicquemare Solution SARL, SIREN 903 261 253, 693 avenue de Mazargues, 13009 Marseille. Éditeur, hébergeur et données personnelles.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -19,7 +19,7 @@ const jsonLd = {
   url: `${SITE}${path}`,
   inLanguage: en ? 'en' : 'fr-FR',
   about: {
-    '@type': 'Organization', '@id': `${SITE}/#business`, name: BUSINESS.name, legalName: LEGAL.legalName,
+    '@type': 'Organization', '@id': ORG_ID, name: BUSINESS.name, legalName: LEGAL.legalName,
     taxID: LEGAL.siren.replace(/ /g, ''), vatID: LEGAL.vat,
     address: { '@type': 'PostalAddress', streetAddress: LEGAL.street, postalCode: LEGAL.postalCode, addressLocality: LEGAL.city, addressCountry: 'FR' },
   },
@@ -39,8 +39,8 @@ const company: [string, string][] = en
       <span class="eyebrow">{en ? 'Legal' : 'Informations légales'}</span>
       <h1 class="h2">{en ? 'Legal notice' : 'Mentions légales'}</h1>
       <p class="lead muted-dark">{en
-        ? `dicquemare-solution.fr is published by ${LEGAL.legalName}, a SARL registered in Marseille (SIREN ${LEGAL.siren}), whose registered office is at ${legalAddress}, France.`
-        : `Le site dicquemare-solution.fr est édité par ${LEGAL.legalName}, SARL immatriculée à Marseille (SIREN ${LEGAL.siren}), dont le siège social est situé ${legalAddress}.`}</p>
+        ? `tiago.dicquemare-solution.fr is published by ${LEGAL.legalName}, a SARL registered in Marseille (SIREN ${LEGAL.siren}), whose registered office is at ${legalAddress}, France.`
+        : `Le site tiago.dicquemare-solution.fr est édité par ${LEGAL.legalName}, SARL immatriculée à Marseille (SIREN ${LEGAL.siren}), dont le siège social est situé ${legalAddress}.`}</p>
     </div>
   </section>
   <section class="section surface content-body">

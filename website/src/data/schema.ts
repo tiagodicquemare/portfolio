@@ -1,7 +1,7 @@
 // JSON-LD (schema.org) graph: the business, its founder, the website and its offers. Read by search engines and AI assistants.
-import { BUSINESS, LEGAL, PRICES, SHOW_PRICES, SITE } from './business';
+import { BUSINESS, COMPANY_SITE, LEGAL, ORG_ID, PRICES, SHOW_PRICES, SITE } from './business';
 
-const ORG = `${SITE}/#business`;
+const ORG = ORG_ID; // the company's own site is the studio (apex); this site is the founder's
 const PERSON = `${SITE}/#tiago`;
 
 export type Offer = { tag: string; title: string; dur: string; items: readonly string[] };
@@ -23,7 +23,7 @@ export function businessGraph({ description, offers, faq }: { description: strin
         alternateName: `${BUSINESS.name} — ${BUSINESS.founder}`,
         slogan: BUSINESS.tagline,
         description,
-        url: `${SITE}/`,
+        url: `${COMPANY_SITE}/`,
         logo: `${SITE}/apple-touch-icon.png`,
         image: `${SITE}/apple-touch-icon.png`,
         email: BUSINESS.email,

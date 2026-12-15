@@ -2,7 +2,7 @@
 // /guides/ : list of guides (data/pages.ts, kind "guide").
 import Content from '../../layouts/Content.astro';
 import Icon from '../../components/Icon.astro';
-import { SITE } from '../../data/business';
+import { SITE, ORG_ID } from '../../data/business';
 import { guides } from '../../data/pages';
 
 const title = 'Guides : créer, chiffrer et maintenir une application mobile | Dicquemare Solution';
@@ -13,7 +13,7 @@ const jsonLd = {
   name: 'Guides',
   url: `${SITE}/guides/`,
   inLanguage: 'fr-FR',
-  publisher: { '@id': `${SITE}/#business` },
+  publisher: { '@id': ORG_ID },
   hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}${g.path}` })),
 };
 ---

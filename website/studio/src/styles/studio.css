@@ -1,0 +1,558 @@
+/* Studio site (dicquemare-solution.fr). Builds on src/styles/global.css + page.css (shared design system).
+   Differences with the freelance site: light nav and hero, agency sections. */
+
+.studio .section:not(.dark):not(.surface):not(.s-contact) {
+  background: var(--canvas);
+}
+.studio .lead {
+  color: var(--ink-muted);
+}
+.studio .dark .lead {
+  color: var(--on-dark-muted);
+}
+.s-muted {
+  color: var(--ink-muted);
+}
+.s-stack {
+  display: grid;
+  gap: 56px;
+}
+.s-stack--tight {
+  gap: 32px;
+  align-content: start;
+}
+.dot--brand {
+  background: var(--brand);
+}
+.dot--accent {
+  background: var(--accent);
+}
+
+/* ---------- Light nav ---------- */
+.nav--light {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav--light.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 0 var(--border), 0 10px 30px -20px rgba(11, 16, 36, 0.25);
+}
+.nav--light .nav__links a {
+  color: var(--ink-muted);
+}
+.nav--light .nav__links a:hover,
+.nav--light .nav__links a.is-current {
+  color: var(--ink);
+}
+.nav--light .brand__logo {
+  box-shadow: none;
+}
+.brand__text {
+  display: grid;
+  line-height: 1.15;
+}
+.brand__sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+.nav--light .nav__cta {
+  padding-block: 12px;
+}
+.nav--light .nav__mobile {
+  background: rgba(255, 255, 255, 0.98);
+}
+.nav--light .nav__mobile a:not(.btn) {
+  border-bottom-color: var(--border);
+}
+
+/* ---------- Hero ---------- */
+.s-hero {
+  padding: calc(var(--section-y) + 60px) var(--pad-x) var(--section-y);
+  background:
+    radial-gradient(60% 70% at 85% 30%, rgba(79, 107, 255, 0.12), transparent 70%),
+    var(--canvas);
+}
+.s-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 500px;
+  gap: 64px;
+  align-items: center;
+}
+.s-hero__copy {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+.s-hero__copy .display {
+  max-width: 13ch;
+}
+.s-hero__copy .lead {
+  margin: 0;
+  max-width: 620px;
+}
+.s-trust {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+.s-trust li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Project board (hero visual) */
+.board {
+  border-radius: 28px;
+  padding: 32px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 40px 80px -30px rgba(10, 15, 51, 0.55);
+  rotate: 1.5deg;
+}
+.board__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.board .h3 {
+  margin: 0;
+}
+.board__roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.board__roles li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--night-2);
+  border: 1px solid var(--border-dark);
+}
+.board__roles li > span {
+  display: grid;
+  gap: 2px;
+}
+.board__roles strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.board__progress {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+.board__progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.board__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--night-3);
+  overflow: hidden;
+}
+.board__bar span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.s-stats {
+  border-top: 0;
+  padding-top: 48px;
+}
+
+/* ---------- Grids & cards ---------- */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Studio model ---------- */
+.s-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 80px;
+  align-items: center;
+}
+.checks--dark {
+  color: var(--on-dark);
+}
+.checks--dark .check {
+  background: var(--accent);
+  color: var(--ink);
+}
+.team {
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--night-2);
+  border: 1px solid var(--border-dark);
+}
+.team__lead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--brand);
+}
+.team__lead img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.team__lead .eyebrow {
+  color: var(--on-dark) !important;
+  font-size: 11px;
+}
+.team__lead p {
+  margin: 0;
+}
+.team__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.team__grid li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--night-3);
+}
+.team__grid strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.team > p {
+  margin: 0;
+}
+
+/* ---------- Method ---------- */
+.s-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.s-step {
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.s-step p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.s-step .tag {
+  width: fit-content;
+}
+.s-step__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--brand);
+}
+
+/* ---------- Work ---------- */
+.s-case {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--night-2);
+  border: 1px solid var(--border-dark);
+}
+.s-case p {
+  margin: 0;
+}
+.s-case__metrics {
+  display: flex;
+  gap: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-dark);
+}
+.s-case__metrics div {
+  display: grid;
+  gap: 4px;
+}
+.s-case__metrics strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ---------- Offers ---------- */
+.s-offer {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.s-offer .btn {
+  margin-top: 8px;
+  width: fit-content;
+}
+.s-offer__price {
+  display: grid;
+  gap: 2px;
+}
+.s-offer__price span {
+  color: var(--ink-subtle);
+}
+.s-offer__price strong {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.s-offer__desc {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.s-offer--featured {
+  background: var(--night);
+  color: var(--on-dark);
+  border-color: var(--night);
+  box-shadow: 0 30px 60px -30px rgba(10, 15, 51, 0.6);
+}
+.s-offer--featured .s-offer__price span,
+.s-offer--featured .s-offer__desc,
+.s-offer--featured .checks {
+  color: var(--on-dark-muted);
+}
+.s-offer--featured .checks li {
+  color: var(--on-dark);
+}
+
+/* ---------- Commitments ---------- */
+.s-commit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.s-commit li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.s-commit p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+/* ---------- Contact ---------- */
+.studio .s-contact {
+  background:
+    radial-gradient(60% 80% at 20% 20%, rgba(255, 255, 255, 0.16), transparent 70%),
+    var(--brand);
+  color: var(--on-dark);
+}
+.s-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: 64px;
+  align-items: center;
+}
+.s-contact__copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.s-contact__copy .eyebrow {
+  color: var(--on-dark);
+}
+.s-contact__copy .h1,
+.s-contact__copy .lead {
+  margin: 0;
+}
+.studio .s-contact .lead {
+  color: rgba(255, 255, 255, 0.85);
+}
+.s-contact .direct a {
+  color: var(--on-dark);
+}
+
+/* ---------- Footer ---------- */
+.studio-footer {
+  grid-template-columns: 2fr 1fr 1.3fr 1.2fr;
+}
+.footer__address {
+  font-style: normal;
+}
+.freelance-link {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: var(--night-2);
+  border: 1px solid var(--border-dark);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.freelance-link:hover {
+  border-color: var(--accent);
+}
+.freelance-link__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ---------- Legal page ---------- */
+.s-page {
+  padding: calc(var(--section-y) + 40px) var(--pad-x) var(--section-y);
+}
+.s-page .wrap {
+  max-width: 860px;
+  display: grid;
+  gap: 32px;
+}
+.s-page h1 {
+  margin: 0;
+}
+.s-page h2 {
+  margin: 16px 0 0;
+}
+.s-page p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+.legal-table {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.legal-table dt,
+.legal-table dd {
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.legal-table dt {
+  font-weight: 600;
+  font-size: 15px;
+}
+.legal-table dd {
+  color: var(--ink-muted);
+}
+.legal-table dt:last-of-type,
+.legal-table dd:last-of-type {
+  border-bottom: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .s-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+  .s-model {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .s-contact__grid {
+    grid-template-columns: minmax(0, 1fr) 460px;
+  }
+}
+@media (max-width: 1100px) {
+  .s-hero {
+    padding-top: 130px;
+  }
+  .s-hero__grid,
+  .s-contact__grid {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    rotate: 0deg;
+    max-width: 560px;
+  }
+  .cards-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s-steps,
+  .s-commit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .cards-3,
+  .s-steps,
+  .s-commit,
+  .legal-table {
+    grid-template-columns: 1fr;
+  }
+  .team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board,
+  .team,
+  .s-case,
+  .s-offer,
+  .s-step {
+    padding: 24px;
+  }
+  .board__roles .body-s {
+    font-size: 13px;
+  }
+  .legal-table dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .studio-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.board__top .pill {
+  white-space: nowrap;
+  flex: none;
+}

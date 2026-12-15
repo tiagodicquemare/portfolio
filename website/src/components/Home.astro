@@ -16,7 +16,7 @@ import Logo from './Logo.astro';
 import Analytics from './Analytics.astro';
 import tiago from '../assets/tiago.png';
 import michael from '../assets/michael.jpeg';
-import { BUSINESS, SITE, fullAddress } from '../data/business';
+import { BUSINESS, SITE, fullAddress, ORG_ID } from '../data/business';
 import { businessGraph } from '../data/schema';
 import { projects } from '../data/projects';
 import { footerLinks } from '../data/pages';
@@ -44,7 +44,7 @@ const jsonLd = en
   ? {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: t.title, description: t.description, inLanguage: 'en', about: { '@id': `${SITE}/#business` }, isPartOf: { '@id': `${SITE}/#website` } },
+        { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: t.title, description: t.description, inLanguage: 'en', about: { '@id': ORG_ID }, isPartOf: { '@id': `${SITE}/#website` } },
         { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],
     }

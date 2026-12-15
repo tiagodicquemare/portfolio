@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import Content from '../layouts/Content.astro';
-import { BUSINESS, SITE } from '../data/business';
+import { BUSINESS, SITE, ORG_ID } from '../data/business';
 import { projects, type Project } from '../data/projects';
 
 interface Props {
@@ -37,7 +37,7 @@ const jsonLd = {
       inLanguage: en ? 'en' : 'fr-FR',
       keywords: c.tags.join(', '),
       author: { '@id': `${SITE}/#tiago` },
-      creator: { '@id': `${SITE}/#business` },
+      creator: { '@id': ORG_ID },
       about: { '@type': 'SoftwareApplication', name: p.client.split(' · ').slice(0, 2).join(' · '), operatingSystem: 'iOS, Android', applicationCategory: 'MobileApplication', ...(stores.length ? { url: stores[0], sameAs: stores } : {}) },
     },
     {

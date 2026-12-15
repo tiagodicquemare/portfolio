@@ -1,7 +1,12 @@
 // Single source of truth for the business facts: used by the page, the JSON-LD, llms.txt and robots/sitemap.
 // Keep these identical to Google Business Profile, Malt, LinkedIn and directories (NAP consistency matters for SEO and AI answers).
 
-export const SITE = 'https://dicquemare-solution.fr';
+/** This site: the founder's freelance portfolio (moved from the apex to this subdomain when the studio site launched). */
+export const SITE = 'https://tiago.dicquemare-solution.fr';
+/** The company (studio) site, on the apex domain: studio/ in this project. */
+export const COMPANY_SITE = 'https://dicquemare-solution.fr';
+/** schema.org @id of the company, shared by both sites so search engines see one single entity. */
+export const ORG_ID = `${COMPANY_SITE}/#business`;
 
 export const BUSINESS = {
   name: 'Dicquemare Solution',

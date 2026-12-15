@@ -13,7 +13,7 @@ declare(strict_types=1);
 const MAIL_TO      = 'tdicquemare@gmail.com';                   // where requests land
 const MAIL_FROM    = 'tdicquemare@dicquemare-solution.fr';      // must be an address of the hosted domain (OVH)
 const FROM_NAME    = 'Site Dicquemare Solution';
-const ALLOWED_HOSTS = ['dicquemare-solution.fr', 'www.dicquemare-solution.fr'];
+const ALLOWED_HOSTS = ['tiago.dicquemare-solution.fr'];
 const PROJECT_TYPES = ['Nouvelle app', 'Releases & maintenance', "Reprise d'app"];
 const RATE_LIMIT   = 5;      // max messages per IP…
 const RATE_WINDOW  = 3600;   // …per hour
@@ -114,7 +114,7 @@ if (count($hits) >= RATE_LIMIT) {
 // Build and send the email.
 $subject = ($EN ? '[EN] ' : '') . 'Projet d’app — ' . $type . ' — ' . $name;
 $lines = [
-    'Nouvelle demande depuis dicquemare-solution.fr',
+    'Nouvelle demande depuis tiago.dicquemare-solution.fr (site freelance)',
     '',
     'Type de projet : ' . $type,
     'Nom : ' . $name,

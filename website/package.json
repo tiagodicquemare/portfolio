@@ -9,7 +9,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "dev:studio": "SITE_TARGET=studio astro dev",
+    "build:studio": "SITE_TARGET=studio astro build",
+    "preview:studio": "SITE_TARGET=studio astro preview"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

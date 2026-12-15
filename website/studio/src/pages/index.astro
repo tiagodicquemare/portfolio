@@ -1,0 +1,249 @@
+---
+// Studio home (Figma: page "Agency - Portfolio", frame "Agency · Desktop · Home (1440)").
+import { Image } from 'astro:assets';
+import Studio from '../layouts/Studio.astro';
+import Icon from '../../../src/components/Icon.astro';
+import tiago from '../../../src/assets/tiago.png';
+import { studioGraph } from '../data/schema';
+import { COMMITMENTS, CONTACT, EXPERTISES, FAQ, HERO, META, METHOD, MODEL, OFFERS, PROJECT_TYPES, STATS, STUDIO, WORK } from '../data/studio';
+---
+
+<Studio title={META.title} description={META.description} path="/" jsonLd={studioGraph()}>
+  <!-- HERO -->
+  <section class="s-hero" id="top">
+    <div class="wrap s-hero__grid">
+      <div class="s-hero__copy">
+        <span class="pill pill--brand"><i class="dot dot--brand"></i>{HERO.pill}</span>
+        <h1 class="display">{HERO.h1}</h1>
+        <p class="lead s-muted">{HERO.lead}</p>
+        <div class="row">
+          <a class="btn btn--primary" href="#contact">Demander un devis <Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn--light" href="#realisations">Voir nos réalisations</a>
+        </div>
+        <ul class="s-trust">
+          {HERO.trust.map((t) => <li><span class="check"><Icon name="check" size={12} /></span>{t}</li>)}
+        </ul>
+      </div>
+      <div class="board dark" aria-hidden="true">
+        <div class="board__top">
+          <span class="eyebrow eyebrow--muted">{HERO.board.eyebrow}</span>
+          <span class="pill pill--dark"><i class="dot dot--pulse"></i>{HERO.board.sprint}</span>
+        </div>
+        <p class="h3">{HERO.board.title}</p>
+        <ul class="board__roles">
+          {HERO.board.roles.map(([r, d, c]) => (
+            <li><i class={`dot dot--${c}`}></i><span><strong>{r}</strong><span class="body-s muted-dark">{d}</span></span></li>
+          ))}
+        </ul>
+        <div class="board__progress">
+          <div class="mono-s"><span class="muted-dark">{HERO.board.progressLabel.toUpperCase()}</span><span class="accent">{HERO.board.progress}</span></div>
+          <div class="board__bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats dark s-stats" aria-label="Chiffres clés">
+    <div class="wrap stats__grid">
+      {STATS.map(([v, l]) => (
+        <div class="stat"><span class="stat__v">{v}</span><span class="body-s muted-dark">{l}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- EXPERTISES -->
+  <section class="section" id="expertises" data-section="expertises">
+    <div class="wrap s-stack">
+      <div class="heading">
+        <span class="eyebrow">{EXPERTISES.eyebrow}</span>
+        <h2 class="h2">{EXPERTISES.h2}</h2>
+        <p class="lead">{EXPERTISES.lead}</p>
+      </div>
+      <div class="cards-3">
+        {EXPERTISES.items.map(([icon, title, body, proof]) => (
+          <article class="card service">
+            <span class="icon-tile"><Icon name={icon} /></span>
+            <h3 class="h3">{title}</h3>
+            <p>{body}</p>
+            <span class="mono-s proof-line">→ {proof}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO MODEL -->
+  <section class="section dark" id="studio" data-section="studio">
+    <div class="wrap s-model">
+      <div class="s-stack s-stack--tight">
+        <div class="heading">
+          <span class="eyebrow">{MODEL.eyebrow}</span>
+          <h2 class="h2">{MODEL.h2}</h2>
+          <p class="lead">{MODEL.lead}</p>
+        </div>
+        <ul class="checks checks--dark">
+          {MODEL.checks.map((c) => <li><span class="check"><Icon name="check" size={12} /></span>{c}</li>)}
+        </ul>
+      </div>
+      <div class="team">
+        <div class="team__lead">
+          <Image src={tiago} alt={`${MODEL.lead_card.name}, fondateur de Dicquemare Solution`} width={112} height={112} />
+          <div>
+            <span class="eyebrow">{MODEL.lead_card.eyebrow}</span>
+            <p class="h4">{MODEL.lead_card.name}</p>
+            <p class="body-s">{MODEL.lead_card.sub}</p>
+          </div>
+        </div>
+        <span class="mono-s muted-dark">{MODEL.networkLabel.toUpperCase()}</span>
+        <ul class="team__grid">
+          {MODEL.network.map(([r, d]) => <li><strong>{r}</strong><span class="mono-s muted-dark">{d}</span></li>)}
+        </ul>
+        <p class="body-s muted-dark">{MODEL.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section" id="methode" data-section="methode">
+    <div class="wrap s-stack">
+      <div class="heading">
+        <span class="eyebrow">{METHOD.eyebrow}</span>
+        <h2 class="h2">{METHOD.h2}</h2>
+        <p class="lead">{METHOD.lead}</p>
+      </div>
+      <ol class="s-steps">
+        {METHOD.steps.map(([n, title, body, dur]) => (
+          <li class="card s-step">
+            <span class="s-step__n">{n}</span>
+            <h3 class="h3">{title}</h3>
+            <p class="body-s">{body}</p>
+            <span class="tag">{dur}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section dark" id="realisations" data-section="realisations">
+    <div class="wrap s-stack">
+      <div class="heading">
+        <span class="eyebrow">{WORK.eyebrow}</span>
+        <h2 class="h2">{WORK.h2}</h2>
+      </div>
+      <div class="cards-3">
+        {WORK.items.map((w) => (
+          <article class="s-case">
+            <span class="eyebrow">{w.client}</span>
+            <h3 class="h3">{w.title}</h3>
+            <p class="body-s muted-dark">{w.body}</p>
+            <div class="s-case__metrics">
+              {w.metrics.map(([v, l]) => <div><strong>{v}</strong><span class="mono-s muted-dark">{l}</span></div>)}
+            </div>
+            <span class="mono-s muted-dark">{w.stack}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section" id="formules" data-section="formules">
+    <div class="wrap s-stack">
+      <div class="heading">
+        <span class="eyebrow">{OFFERS.eyebrow}</span>
+        <h2 class="h2">{OFFERS.h2}</h2>
+        <p class="lead">{OFFERS.lead}</p>
+      </div>
+      <div class="cards-3 s-offers">
+        {OFFERS.items.map((o) => (
+          <article class={`s-offer ${o.featured ? 's-offer--featured dark' : ''}`}>
+            <span class="eyebrow">{o.tag}</span>
+            <h3 class="h3">{o.title}</h3>
+            <div class="s-offer__price"><span class="body-s">{OFFERS.from}</span><strong>{o.price}</strong></div>
+            <p class="body-s s-offer__desc">{o.desc}</p>
+            <ul class="checks">
+              {o.items.map((it) => <li><span class="check"><Icon name="check" size={12} /></span>{it}</li>)}
+            </ul>
+            <a class={`btn ${o.featured ? 'btn--accent' : 'btn--light'}`} href="#contact" data-project-type={PROJECT_TYPES[o.type]}>
+              {OFFERS.cta} <Icon name="arrow-right" size={18} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITMENTS -->
+  <section class="section surface" aria-labelledby="engagements-title">
+    <div class="wrap s-stack">
+      <div class="heading">
+        <span class="eyebrow">{COMMITMENTS.eyebrow}</span>
+        <h2 class="h2" id="engagements-title">{COMMITMENTS.h2}</h2>
+      </div>
+      <ul class="s-commit">
+        {COMMITMENTS.items.map(([icon, title, body]) => (
+          <li><span class="icon-tile"><Icon name={icon} /></span><h3 class="h4">{title}</h3><p class="body-s">{body}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" data-section="faq">
+    <div class="wrap faq__grid">
+      <div class="heading">
+        <span class="eyebrow">{FAQ.eyebrow}</span>
+        <h2 class="h2">{FAQ.h2}</h2>
+        <p class="lead">{FAQ.lead}</p>
+        <a class="btn btn--light" href="#contact" style="width:fit-content">Poser une question <Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="faq__list">
+        {FAQ.items.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary><span class="h4">{q}</span><Icon name="plus" class="faq__icon" /></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section s-contact" id="contact" data-section="contact">
+    <div class="wrap s-contact__grid">
+      <div class="s-contact__copy">
+        <span class="eyebrow">{CONTACT.eyebrow}</span>
+        <h2 class="h1">{CONTACT.h2}</h2>
+        <p class="lead">{CONTACT.lead}</p>
+        <a class="btn btn--accent" href={STUDIO.calendly} target="_blank" rel="noopener" data-calendly>{CONTACT.book} <Icon name="arrow-right" size={18} /></a>
+        <ul class="direct">
+          <li><Icon name="mail" size={18} /><a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a></li>
+          <li><Icon name="phone" size={18} /><a href={`tel:${STUDIO.phoneE164}`}>{STUDIO.phone}</a></li>
+          <li><Icon name="globe" size={18} />Marseille · France entière & international, en visio</li>
+        </ul>
+      </div>
+      <form class="form" data-form novalidate action="/api/contact.php" method="post">
+        <h3 class="h3">{CONTACT.formTitle}</h3>
+        <fieldset class="seg">
+          <legend class="visually-hidden">Type de projet</legend>
+          {PROJECT_TYPES.map((value, i) => (
+            <label><input type="radio" name="type" value={value} checked={i === 0} /><span>{CONTACT.types[i]}</span></label>
+          ))}
+        </fieldset>
+        <div class="form__row">
+          <label class="field"><span>{CONTACT.name}</span><input name="name" autocomplete="name" placeholder={CONTACT.namePh} required /></label>
+          <label class="field"><span>{CONTACT.email}</span><input name="email" type="email" autocomplete="email" placeholder={CONTACT.emailPh} required /></label>
+        </div>
+        <label class="field"><span>{CONTACT.company}</span><input name="company" autocomplete="organization" placeholder={CONTACT.companyPh} /></label>
+        <div class="hp" aria-hidden="true"><label>Site web <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="ts" data-form-ts />
+        <input type="hidden" name="lang" value="fr" />
+        <label class="field"><span>{CONTACT.message}</span><textarea name="message" rows="4" placeholder={CONTACT.messagePh} required></textarea></label>
+        <button class="btn btn--primary btn--block" type="submit">{CONTACT.send} <Icon name="arrow-right" size={18} /></button>
+        <p class="form__status body-s" data-form-status role="status"></p>
+        <a class="form__alt" href={STUDIO.calendly} target="_blank" rel="noopener" data-calendly>{CONTACT.alt}</a>
+      </form>
+    </div>
+  </section>
+</Studio>
