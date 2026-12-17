@@ -1,0 +1,62 @@
+---
+// Mentions légales of the studio site (required by law, LCEN art. 6, and checked by directories such as La Fabrique du Net:
+// company name, SIREN, street address). The full street address appears ONLY here.
+import Studio from '../layouts/Studio.astro';
+import { LEGAL, legalAddress } from '../../../src/data/business';
+import { STUDIO, STUDIO_SITE } from '../data/studio';
+
+const company: [string, string][] = [
+  ['Raison sociale', LEGAL.legalName], ['Nom commercial', STUDIO.name], ['Forme juridique', LEGAL.form], ['Capital social', LEGAL.capital],
+  ['Siège social', legalAddress], ['SIREN', LEGAL.siren], ['SIRET (siège)', LEGAL.siret], ['Immatriculation', LEGAL.rcs],
+  ['TVA intracommunautaire', LEGAL.vat], ['Code NAF / APE', LEGAL.naf], ['Directeur de la publication', LEGAL.director],
+  ['E-mail', STUDIO.email], ['Téléphone', STUDIO.phone],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Mentions légales',
+  url: `${STUDIO_SITE}/mentions-legales/`,
+  inLanguage: 'fr-FR',
+  about: {
+    '@type': 'Organization', '@id': `${STUDIO_SITE}/#business`, name: STUDIO.name, legalName: LEGAL.legalName,
+    taxID: LEGAL.siren.replace(/ /g, ''), vatID: LEGAL.vat,
+    address: { '@type': 'PostalAddress', streetAddress: LEGAL.street, postalCode: LEGAL.postalCode, addressLocality: LEGAL.city, addressCountry: 'FR' },
+  },
+};
+---
+
+<Studio
+  title="Mentions légales | Dicquemare Solution, studio mobile à Marseille"
+  description={`Mentions légales de dicquemare-solution.fr : ${LEGAL.legalName} SARL, SIREN ${LEGAL.siren}, ${legalAddress}. Éditeur, hébergeur et données personnelles.`}
+  path="/mentions-legales/"
+  jsonLd={jsonLd}
+>
+  <section class="s-page">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow">Informations légales</span>
+        <h1 class="h2">Mentions légales</h1>
+        <p class="lead">Le site dicquemare-solution.fr est édité par {LEGAL.legalName}, SARL immatriculée à Marseille (SIREN {LEGAL.siren}), dont le siège social est situé {legalAddress}.</p>
+      </div>
+
+      <h2 class="h3">Éditeur du site</h2>
+      <dl class="legal-table">
+        {company.map(([k, v]) => (
+          <><dt>{k}</dt><dd>{k === 'E-mail' ? <a href={`mailto:${v}`}>{v}</a> : k === 'Téléphone' ? <a href={`tel:${STUDIO.phoneE164}`}>{v}</a> : v}</dd></>
+        ))}
+      </dl>
+
+      <h2 class="h3">Hébergement</h2>
+      <p>{LEGAL.host.name}, {LEGAL.host.address}. Téléphone : {LEGAL.host.phone}. <a href={LEGAL.host.url} rel="noopener">{LEGAL.host.url.replace('https://', '')}</a></p>
+      <p>La mesure d'audience est réalisée avec Matomo, auto-hébergé par Dicquemare Solution sur un serveur OVHcloud situé en France.</p>
+
+      <h2 class="h3">Données personnelles et cookies</h2>
+      <p>Le formulaire de contact transmet par e-mail à Dicquemare Solution votre nom, votre entreprise, votre e-mail, le type de projet et votre message. Ces données servent uniquement à répondre à votre demande et ne sont ni vendues ni cédées.</p>
+      <p>La mesure d'audience (Matomo) fonctionne sans cookie et avec des adresses IP anonymisées. Aucun traceur publicitaire n'est utilisé. La prise de rendez-vous ouvre Calendly, qui applique sa propre politique de confidentialité.</p>
+      <p>Conformément au RGPD, vous pouvez accéder à vos données, les rectifier ou les supprimer en écrivant à <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+
+      <h2 class="h3">Propriété intellectuelle</h2>
+      <p>Les textes, le design et les photos de ce site appartiennent à Dicquemare Solution. Les marques et noms d'applications cités appartiennent à leurs propriétaires respectifs et sont présentés comme références de projets.</p>
+    </div>
+  </section>
+</Studio>

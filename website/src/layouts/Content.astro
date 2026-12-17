@@ -1,0 +1,112 @@
+---
+// Shared layout for every page except the home pages: project pages, Marseille/tech pages, offers, guides (FR and EN).
+// Head (SEO, hreflang, JSON-LD, Matomo), simple header, footer with internal links and NAP.
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import '../styles/page.css';
+import Logo from '../components/Logo.astro';
+import Analytics from '../components/Analytics.astro';
+import { BUSINESS, SITE, fullAddress } from '../data/business';
+import { footerLinks } from '../data/pages';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // canonical path, e.g. /developpeur-mobile-marseille/
+  lang?: 'fr' | 'en';
+  alternates?: { fr?: string; en?: string }; // hreflang paths
+  jsonLd?: object;
+  ogType?: string;
+}
+const { title, description, path, lang = 'fr', alternates = {}, jsonLd, ogType = 'website' } = Astro.props;
+const url = `${SITE}${path}`;
+const en = lang === 'en';
+const home = en ? '/en/' : '/';
+const t = en
+  ? { skip: 'Skip to content', book: 'Book a call', home: 'Tiago Dicquemare, home', work: 'Work', offers: 'Pricing', guides: 'Guides', switch: 'Version française', switchLabel: 'FR' }
+  : { skip: 'Aller au contenu', book: 'Réserver un appel', home: 'Tiago Dicquemare, accueil', work: 'Réalisations', offers: 'Offres', guides: 'Guides', switch: 'English version', switchLabel: 'EN' };
+const other = en ? alternates.fr : alternates.en;
+const links = footerLinks(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {alternates.fr && <link rel="alternate" hreflang="fr" href={`${SITE}${alternates.fr}`} />}
+    {alternates.en && <link rel="alternate" hreflang="en" href={`${SITE}${alternates.en}`} />}
+    {alternates.fr && <link rel="alternate" hreflang="x-default" href={`${SITE}${alternates.fr}`} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={en ? 'en_GB' : 'fr_FR'} />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta name="theme-color" content="#0A0F1F" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <Analytics />
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#contenu">{t.skip}</a>
+    <header class="nav is-scrolled">
+      <div class="nav__inner">
+        <a href={home} class="brand" aria-label={t.home}>
+          <Logo size={36} class="brand__logo" />
+          <span>Tiago Dicquemare</span>
+        </a>
+        <nav class="nav__links" aria-label={en ? 'Main navigation' : 'Navigation principale'}>
+          <a href={`${home}#realisations`}>{t.work}</a>
+          <a href={`${home}#offres`}>{t.offers}</a>
+          {!en && <a href="/guides/">{t.guides}</a>}
+        </nav>
+        <div class="nav__actions">
+          {other && <a class="lang mono-s" href={other} hreflang={en ? 'fr' : 'en'} title={t.switch}>{t.switchLabel}</a>}
+          <a class="btn btn--ghost-dark nav__cta case-page__cta" href={BUSINESS.calendly} target="_blank" rel="noopener" data-calendly><span class="cta-long">{t.book}</span><span class="cta-short">{en ? 'Book' : 'Réserver'}</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="footer dark">
+      <div class="wrap footer__top footer__top--content">
+        {links.map((col) => (
+          <div>
+            <span class="eyebrow eyebrow--muted">{col.title}</span>
+            {col.links.map(([label, href]) => <a href={href}>{label}</a>)}
+          </div>
+        ))}
+      </div>
+      <div class="wrap footer__bottom mono-s muted-dark">
+        <span>© 2026 {BUSINESS.name} · {en ? 'AI-native mobile developer in Marseille, France' : BUSINESS.tagline} · <a href={en ? '/en/legal-notice/' : '/mentions-legales/'}>{en ? 'Legal notice' : 'Mentions légales'}</a></span>
+        <address class="footer__address">{fullAddress} · <a href={`tel:${BUSINESS.phoneE164}`}>{BUSINESS.phone}</a> · <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></address>
+      </div>
+    </footer>
+
+    <script>
+      // Same conversion events as the home page (goals "Clic Calendly", "Clic email", "Clic téléphone").
+      const push = (...e: string[]) => ((window as unknown as { _paq: unknown[][] })._paq ??= []).push(['trackEvent', ...e]);
+      const place = location.pathname;
+      document.querySelectorAll('[data-calendly]').forEach((a) => a.addEventListener('click', () => push('RDV', 'Clic Calendly', place)));
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"], a[href^="tel:"]').forEach((a) =>
+        a.addEventListener('click', () => push('Contact', a.href.startsWith('tel:') ? 'Clic téléphone' : 'Clic email', place)),
+      );
+    </script>
+  </body>
+</html>

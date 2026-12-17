@@ -1,0 +1,38 @@
+---
+// /guides/ : list of guides (data/pages.ts, kind "guide").
+import Content from '../../layouts/Content.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, ORG_ID } from '../../data/business';
+import { guides } from '../../data/pages';
+
+const title = 'Guides : créer, chiffrer et maintenir une application mobile | Dicquemare Solution';
+const description = "Guides pratiques d'un développeur mobile freelance à Marseille : prix d'une application mobile, Flutter ou natif, reprise d'une app abandonnée.";
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Guides',
+  url: `${SITE}/guides/`,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': ORG_ID },
+  hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}${g.path}` })),
+};
+---
+
+<Content title={title} description={description} path="/guides/" jsonLd={jsonLd}>
+  <section class="section dark case-hero content-hero">
+    <div class="wrap content-hero__inner">
+      <span class="eyebrow">Guides</span>
+      <h1 class="h2">Créer, chiffrer et maintenir une application mobile</h1>
+      <p class="lead muted-dark">Des réponses concrètes aux questions qu'on me pose avant chaque projet, tirées de 8 ans de développement mobile.</p>
+    </div>
+  </section>
+  <section class="section surface">
+    <div class="wrap">
+      <ul class="case-more__list guides-list">
+        {guides.map((g) => (
+          <li><a href={g.path}><span class="mono-s">{g.eyebrow}</span><strong>{g.h1}</strong><Icon name="arrow-right" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Content>

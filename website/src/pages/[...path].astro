@@ -1,0 +1,139 @@
+---
+// Renders every entry of data/pages.ts (local/tech pages, offers, guides; FR and EN).
+import { Image } from 'astro:assets';
+import Content from '../layouts/Content.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS, PRICES, SITE, ORG_ID } from '../data/business';
+import { pages, type Page } from '../data/pages';
+import { projects } from '../data/projects';
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { path: p.path.replace(/^\/|\/$/g, '') }, props: { p } }));
+}
+const { p } = Astro.props as { p: Page };
+const en = p.lang === 'en';
+const url = `${SITE}${p.path}`;
+const proof = (p.projects ?? []).map((s) => projects.find((x) => x.slug === s)).filter((x) => !!x);
+const price = p.offer ? PRICES[p.offer] : undefined;
+const priceLabel = price && (en ? `From €${price.amount.toLocaleString('en-GB')}${price.unit ? ' / month' : ''} excl. VAT` : price.label);
+const home = en ? '/en/' : '/';
+const crumbs: [string, string][] = [
+  [en ? 'Home' : 'Accueil', `${SITE}${home}`],
+  ...(p.kind === 'guide' ? ([['Guides', `${SITE}/guides/`]] as [string, string][]) : []),
+  ...(p.kind === 'offer' ? ([[en ? 'Offers' : 'Offres', `${SITE}${home}#offres`]] as [string, string][]) : []),
+  [p.h1, url],
+];
+
+const main =
+  p.kind === 'guide'
+    ? {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: p.h1,
+        description: p.summary,
+        url,
+        inLanguage: en ? 'en' : 'fr-FR',
+        datePublished: p.date,
+        dateModified: p.date,
+        author: { '@id': `${SITE}/#tiago` },
+        publisher: { '@id': ORG_ID },
+      }
+    : {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: p.h1,
+        description: p.summary,
+        url,
+        serviceType: p.serviceType,
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'City', name: 'Marseille' }, { '@type': 'City', name: 'Aix-en-Provence' }, { '@type': 'Country', name: 'France' }],
+        ...(price
+          ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: price.amount, priceSpecification: { '@type': price.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: price.amount, priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...(price.unit ? { unitCode: price.unit } : {}) } } }
+          : {}),
+      };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    main,
+    { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+const alternates = p.alt ? (en ? { fr: p.alt, en: p.path } : { fr: p.path, en: p.alt }) : en ? { en: p.path } : { fr: p.path };
+const t = en
+  ? { cta: 'Book a 30-minute call', proof: 'Apps in production', faq: 'FAQ', back: 'Home', more: 'Read the case study', ctaTitle: 'Let’s talk about your app', ctaText: 'A 30-minute call, free, to frame your project and get a detailed quote.' }
+  : { cta: 'Réserver un appel de 30 min', proof: 'Des apps en production', faq: 'Questions fréquentes', back: 'Accueil', more: 'Voir le projet', ctaTitle: 'Parlons de votre app', ctaText: 'Un appel de 30 minutes, gratuit, pour cadrer votre projet et recevoir un devis détaillé.' };
+---
+
+<Content title={p.metaTitle} description={p.description} path={p.path} lang={p.lang} alternates={alternates} jsonLd={jsonLd} ogType={p.kind === 'guide' ? 'article' : 'website'}>
+  <section class="section dark case-hero content-hero">
+    <div class="wrap content-hero__inner">
+      <nav class="crumbs mono-s" aria-label={en ? 'Breadcrumb' : "Fil d'Ariane"}>
+        {crumbs.slice(0, -1).map(([name, item]) => <><a href={item.replace(SITE, '')}>{name}</a><span aria-hidden="true">/</span></>)}
+      </nav>
+      <span class="eyebrow">{p.eyebrow}</span>
+      <h1 class="h2">{p.h1}</h1>
+      <p class="lead muted-dark">{p.summary}</p>
+      {priceLabel && <p class="content-hero__price mono-s">{priceLabel}</p>}
+      <div class="row">
+        <a class="btn btn--accent" href={BUSINESS.calendly} target="_blank" rel="noopener" data-calendly>{t.cta} <Icon name="arrow-right" size={18} /></a>
+      </div>
+      {p.date && <p class="mono-s muted-dark">{en ? 'Updated' : 'Mis à jour le'} {new Date(p.date).toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · Tiago Dicquemare</p>}
+    </div>
+  </section>
+
+  <section class="section surface content-body">
+    <div class="wrap content-body__inner">
+      {p.sections.map((s) => (
+        <section class="content-section">
+          <h2 class="h3">{s.h2}</h2>
+          {s.paras?.map((t) => <p>{t}</p>)}
+          {s.bullets && <ul class="content-list">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </section>
+      ))}
+
+      <section class="content-section content-faq">
+        <h2 class="h3">{t.faq}</h2>
+        {p.faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+    </div>
+  </section>
+
+  {proof.length > 0 && (
+    <section class="section dark case-more">
+      <div class="wrap">
+        <div class="heading">
+          <span class="eyebrow">{en ? 'Work' : 'Réalisations'}</span>
+          <h2 class="h3">{t.proof}</h2>
+        </div>
+        <div class="content-proof">
+          {proof.map((x) => (
+            <a class="project content-proof__item" href={en ? `/en/work/${x!.slug}/` : `/realisations/${x!.slug}/`}>
+              <span class="project__media" style={`background:${x!.accent}`}>
+                {x!.shots.slice(0, 2).map((shot) => <Image src={shot} alt="" widths={[160, 240]} sizes="120px" loading="lazy" />)}
+              </span>
+              <span class="project__body">
+                <span class="eyebrow">{x!.client}</span>
+                <strong class="h4">{en ? x!.en.title : x!.title}</strong>
+                <span class="project__more">{t.more} <Icon name="arrow-right" size={16} /></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section surface content-cta">
+    <div class="wrap content-cta__inner">
+      <h2 class="h3">{t.ctaTitle}</h2>
+      <p>{t.ctaText}</p>
+      <a class="btn btn--primary" href={BUSINESS.calendly} target="_blank" rel="noopener" data-calendly>{t.cta} <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+</Content>

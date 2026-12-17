@@ -1,0 +1,24 @@
+# Studio site (dicquemare-solution.fr). The freelance portfolio moved to https://tiago.dicquemare-solution.fr.
+RewriteEngine On
+
+# Single canonical host: www -> apex, http -> https (permanent).
+RewriteCond %{HTTP_HOST} ^www\.dicquemare-solution\.fr$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://dicquemare-solution.fr/$1 [R=301,L]
+
+# Renamed freelance page (old link kept working, straight to its final URL).
+RewriteRule ^realisations/mj-fleet-app-terrain-seramm-marseille/?$ https://tiago.dicquemare-solution.fr/realisations/mj-fleet-app-terrain-assainissement/ [R=301,L]
+
+# Every URL that is not a page of the studio site belonged to the freelance site: send it, same path, to its new home
+# (keeps old links, search results and AI citations working). Must run before the crawler rule below.
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ https://tiago.dicquemare-solution.fr/$1 [R=301,L]
+
+# AI assistants and search engines: pages are served through /api/bot.php, which serves the same file and logs the
+# visit (~/botlogs, read nightly by ~/ci/bin/ai-crawlers). Assets and humans are never affected.
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|Googlebot|bingbot|Applebot|CCBot|Meta-ExternalAgent|MistralAI-User|DuckAssistBot|Amazonbot|Bytespider) [NC]
+RewriteCond %{REQUEST_URI} !^/(api|_astro)/
+RewriteCond %{REQUEST_URI} !\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|woff2?|pdf|json)$ [NC]
+RewriteRule ^(.*)$ /api/bot.php?p=$1 [L,QSA]

@@ -1,0 +1,24 @@
+---
+// Matomo tracker, shared by every page (and by the studio site). Cookieless + anonymised IP on the server: CNIL consent exemption, no banner.
+interface Props {
+  /** Matomo site id: 1 = freelance portfolio; the studio site passes its own id. */
+  siteId?: string;
+}
+const { siteId = '1' } = Astro.props;
+---
+
+<!-- Matomo (self-hosted, cookieless + anonymised IP: CNIL consent exemption) -->
+<script is:inline define:vars={{ siteId }}>
+  var _paq = (window._paq = window._paq || []);
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  _paq.push(['enableHeartBeatTimer']);
+  (function () {
+    var u = 'https://analytics.dicquemare-solution.fr/';
+    _paq.push(['setTrackerUrl', u + 'matomo.php']);
+    _paq.push(['setSiteId', siteId]);
+    var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+    g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+  })();
+</script>

@@ -1,0 +1,448 @@
+---
+// Home page, French (/) and English (/en/). Same layout for both; all copy comes from src/i18n/home.ts.
+import { Image } from 'astro:assets';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import '../styles/page.css';
+import Icon from './Icon.astro';
+import Phone from './Phone.astro';
+import Logo from './Logo.astro';
+import Analytics from './Analytics.astro';
+import tiago from '../assets/tiago.png';
+import michael from '../assets/michael.jpeg';
+import { BUSINESS, SITE, fullAddress, ORG_ID } from '../data/business';
+import { businessGraph } from '../data/schema';
+import { projects } from '../data/projects';
+import { footerLinks } from '../data/pages';
+import { home, PROJECT_TYPES, type HomeLang } from '../i18n/home';
+
+interface Props {
+  lang: HomeLang;
+}
+const { lang } = Astro.props;
+const t = home[lang];
+const en = lang === 'en';
+
+const EMAIL = BUSINESS.email;
+const PHONE = BUSINESS.phone;
+const LINKEDIN = BUSINESS.linkedin;
+const CALENDLY = BUSINESS.calendly;
+// English CV by default; on the French page site.ts swaps [data-cv] links to the French CV when the browser is in French.
+const CV = '/cv/Tiago_Dicquemare_CV_EN.pdf';
+const CV_FR = '/cv/Tiago_Dicquemare_CV_FR.pdf';
+const clients = ['Lydia', 'Sumeria', 'LinkFan × M. Pokora', 'BeOnStage', 'MJ Fleet', 'Wisecure', 'Labelio', 'Ekho', 'VMB'];
+const url = `${SITE}${t.path}`;
+
+// JSON-LD: the business entity lives on the French home; the English home describes itself and points to it.
+const jsonLd = en
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: t.title, description: t.description, inLanguage: 'en', about: { '@id': ORG_ID }, isPartOf: { '@id': `${SITE}/#website` } },
+        { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      ],
+    }
+  : businessGraph({ description: t.description, offers: t.offers.items, faq: t.faq.items });
+const expertise = en ? footerLinks('en')[0].links : footerLinks('fr')[0].links.concat(footerLinks('fr')[2].links);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="fr" href={`${SITE}/`} />
+    <link rel="alternate" hreflang="en" href={`${SITE}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url} />
+    <meta name="theme-color" content="#0A0F1F" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta name="geo.region" content="FR-13" />
+    <meta name="geo.placename" content="Marseille" />
+    <meta name="geo.position" content={`${BUSINESS.geo.lat};${BUSINESS.geo.lng}`} />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title={t.llmsTitle} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
+  </head>
+  <body data-active="1">
+    <a class="skip" href="#contenu">{t.skip}</a>
+
+    <header class="nav" data-nav>
+      <div class="nav__inner">
+        <a href="#top" class="brand" aria-label={t.homeLabel}>
+          <Logo size={36} class="brand__logo" />
+          <span>Tiago Dicquemare</span>
+        </a>
+        <nav class="nav__links" aria-label={t.navLabel}>
+          {t.nav.map(([l, h]) => <a href={h}>{l}</a>)}
+        </nav>
+        <div class="nav__actions">
+          <span class="lang mono-s" aria-label={t.langLabel}>
+            {en ? <a href="/" hreflang="fr" lang="fr" title="Version française">FR</a> : <b>FR</b>} / {en ? <b>EN</b> : <a href="/en/" hreflang="en" lang="en" title="English version">EN</a>}
+          </span>
+          <a class="btn btn--ghost-dark nav__cta" href={CALENDLY} target="_blank" rel="noopener" data-calendly>{t.book}</a>
+          <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+            <span class="visually-hidden">{t.menu}</span>
+            <Icon name="menu" />
+          </button>
+        </div>
+      </div>
+      <div class="nav__mobile" id="mobile-menu" hidden>
+        {t.nav.map(([l, h]) => <a href={h}>{l}</a>)}
+        {en ? <a href="/" hreflang="fr" lang="fr">Version française</a> : <a href="/en/" hreflang="en" lang="en">English version</a>}
+        <a class="btn btn--accent" href={CALENDLY} target="_blank" rel="noopener" data-calendly>{t.book30}</a>
+      </div>
+    </header>
+
+    <main id="contenu" class="page" data-page>
+      <!-- Travelling phone (desktop). Moves between the .phone-slot elements. -->
+      <div class="traveller" data-traveller aria-hidden="true">
+        <Phone screens={['release', 'notifs', 'qa', 'work', 'booking']} active="release" decorative lang={lang} />
+      </div>
+
+      <!-- HERO -->
+      <section class="hero dark" id="top" data-section="1">
+        <div class="hero__body wrap">
+          <div class="hero__copy">
+            <span class="pill pill--dark"><i class="dot dot--pulse"></i>{t.hero.pill}</span>
+            <h1 class="display">{t.hero.h1a}<br /><span class="accent">{t.hero.h1b}</span> {t.hero.h1c}</h1>
+            <p class="lead muted-dark">{t.hero.lead}</p>
+            <div class="row">
+              <a class="btn btn--accent" href={CALENDLY} target="_blank" rel="noopener" data-calendly>{t.book30} <Icon name="arrow-right" size={18} /></a>
+              <a class="btn btn--ghost-dark" href="#realisations">{t.hero.seeWork}</a>
+            </div>
+            <div class="proof">
+              <Image src={tiago} alt="Tiago Dicquemare" width={88} height={88} class="proof__avatar" />
+              <div>
+                <strong>{t.hero.proof}</strong>
+                <span class="body-s muted-dark">{t.hero.proofSub}</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage stage--hero">
+            <div class="phone-slot" data-slot="1" data-screen="release" style="--rot:-6deg;--scale:1">
+              <Phone screens={['release']} class="phone--static" lang={lang} />
+            </div>
+            <div class="float float--1"><Icon name="check" size={18} class="c-ok" /> {t.hero.floats[0]}</div>
+            <div class="float float--2"><Icon name="bot" size={18} class="c-accent" /> {t.hero.floats[1]}</div>
+            <div class="float float--3"><Icon name="refresh" size={18} class="c-brand" /> {t.hero.floats[2]}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats dark" aria-label={t.statsLabel}>
+        <div class="wrap stats__grid">
+          {t.stats.map(([v, l]) => (
+            <div class="stat">
+              <span class="stat__v">{v}</span>
+              <span class="body-s muted-dark">{l}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="clients surface" aria-label={t.clientsLabel}>
+        <div class="wrap clients__row">
+          <span class="eyebrow muted">{t.clientsTitle}</span>
+          <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section surface about" id="a-propos">
+        <div class="wrap about__grid">
+          <figure class="about__photo">
+            <Image src={tiago} alt={t.about.photoAlt} widths={[360, 460, 720]} sizes="(max-width: 900px) 100vw, 460px" />
+            <figcaption>
+              {t.about.pillHref
+                ? <a class="pill pill--light" href={t.about.pillHref}><i class="dot dot--ok"></i>{t.about.pill}</a>
+                : <span class="pill pill--light"><i class="dot dot--ok"></i>{t.about.pill}</span>}
+            </figcaption>
+          </figure>
+          <div class="about__content">
+            <div class="heading">
+              <span class="eyebrow">{t.about.eyebrow}</span>
+              <h2 class="h2">{t.about.h2}</h2>
+            </div>
+            <p class="lead" style="color:var(--ink-muted)">{t.about.lead}</p>
+            <p style="color:var(--ink-muted)">{t.about.body}</p>
+            <div class="facts">
+              {t.about.facts.map(([k, v]) => <div><span class="eyebrow">{k}</span><p>{v}</p></div>)}
+            </div>
+            <details class="jobs-more">
+              <summary>{t.about.career} <span class="mono-s muted">{t.about.careerSub}</span></summary>
+              <ul class="jobs">
+                {t.jobs.map(([d, r, c]) => (
+                  <li><span class="mono-s muted">{d}</span><strong>{r}</strong><span class="body-s">{c}</span></li>
+                ))}
+              </ul>
+            </details>
+            <div class="row">
+              <a class="btn btn--primary" href={en ? CV : CV} target="_blank" rel="noopener" data-cv={en ? undefined : ''}>{t.about.cv} <Icon name="arrow-right" size={18} /></a>
+              <a class="btn btn--light" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section services" id="services" data-section="2">
+        <div class="wrap services__grid">
+          <div class="stage stage--services">
+            <div class="phone-slot phone-slot--sticky" data-slot="2" data-screen="notifs" style="--rot:0deg;--scale:1">
+              <Phone screens={['notifs']} class="phone--static" lang={lang} />
+            </div>
+          </div>
+          <div class="services__content">
+            <div class="heading">
+              <span class="eyebrow">{t.services.eyebrow}</span>
+              <h2 class="h2">{t.services.h2}</h2>
+              <p class="lead">{t.services.lead}</p>
+              {t.services.tech.length > 0 && (
+                <p class="services__tech body-s">{t.services.techLabel} {t.services.tech.map(([l, h], i) => <>{i > 0 && ' · '}<a href={h}>{l}</a></>)}</p>
+              )}
+            </div>
+            <div class="cards-2">
+              {t.services.items.map(([icon, title, body, proof, href]) => (
+                <article class="card service">
+                  <span class="icon-tile"><Icon name={icon} /></span>
+                  <h3 class="h3">{title}</h3>
+                  <p>{body}</p>
+                  <span class="mono-s proof-line">→ {proof}</span>
+                  {href && <a class="offer__more" href={href}>{t.services.more} <Icon name="arrow-right" size={14} /></a>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFERS -->
+      <section class="section dark offers" id="offres">
+        <div class="wrap">
+          <div class="heading heading--center">
+            <span class="eyebrow">{t.offers.eyebrow}</span>
+            <h2 class="h2">{t.offers.h2}</h2>
+            <p class="lead">{t.offers.lead}</p>
+          </div>
+          <div class="offers__grid">
+            {t.offers.items.map((o) => (
+              <article class={`offer ${o.featured ? 'offer--featured' : ''}`}>
+                <div class="offer__top">
+                  <span class="eyebrow">{o.tag}</span>
+                  {o.featured && <span class="pill pill--brand">{t.offers.featured}</span>}
+                </div>
+                <h3 class="h3">{o.title}</h3>
+                <div class="offer__meta mono-s"><span>{o.dur}</span><span>{o.price}</span></div>
+                <ul class="checks">
+                  {o.items.map((it) => (
+                    <li><span class="check"><Icon name="check" size={12} /></span>{it}</li>
+                  ))}
+                </ul>
+                <a class="offer__more" href={o.href}>{t.offers.more} {en ? o.tag : `${o.tag}`} <Icon name="arrow-right" size={14} /></a>
+                <a class={`btn btn--block ${o.featured ? 'btn--primary' : 'btn--light'}`} href="#contact" data-project-type={PROJECT_TYPES[o.type]}>
+                  {o.cta} <Icon name="arrow-right" size={18} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- METHOD -->
+      <section class="section methode" id="methode" data-section="3">
+        <div class="wrap">
+          <div class="heading heading--center">
+            <span class="eyebrow">{t.method.eyebrow}</span>
+            <h2 class="h2">{t.method.h2}</h2>
+            <p class="lead">{t.method.lead}</p>
+          </div>
+          <ol class="steps">
+            {t.method.steps.map(([n, title, body, tools]) => (
+              <li class="card step">
+                <span class="step__n">{n}</span>
+                <h3 class="h4">{title}</h3>
+                <p class="body-s">{body}</p>
+                <div class="tags">{tools.map((x) => <span class="tag">{x}</span>)}</div>
+              </li>
+            ))}
+          </ol>
+          <div class="demo">
+            <div class="terminal" data-terminal>
+              <div class="terminal__bar"><i></i><i></i><i></i><span class="mono-s">ci · feature/offline-sync</span></div>
+              <div class="terminal__log">
+                {t.method.terminal.map(([l, k], i) => <p class={`t-line ${k}`} style={`--i:${i}`}>{l}</p>)}
+              </div>
+            </div>
+            <div class="stage stage--qa">
+              <div class="phone-slot" data-slot="3" data-screen="qa" style="--rot:0deg;--scale:1">
+                <Phone screens={['qa']} class="phone--static" lang={lang} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="section dark work" id="realisations" data-section="4">
+        <div class="wrap">
+          <div class="work__head">
+            <div class="heading">
+              <span class="eyebrow">{t.work.eyebrow}</span>
+              <h2 class="h2">{t.work.h2}</h2>
+            </div>
+            <a class="btn btn--ghost-dark" href={CV} target="_blank" rel="noopener" data-cv={en ? undefined : ''}>{t.work.cv} <Icon name="download" size={18} /></a>
+          </div>
+          <div class="projects" data-carousel>
+            <div class="projects__track" data-carousel-track>
+              {projects.map((p, i) => (
+                <article class="project">
+                  <a class="project__media" href={en ? `/en/work/${p.slug}/` : `/realisations/${p.slug}/`} style={`background:${p.accent}`} tabindex="-1" aria-hidden="true">
+                    {p.shots.slice(0, 2).map((shot) => (
+                      <Image src={shot} alt="" widths={[160, 240, 320]} sizes="160px" loading={i < 2 ? 'eager' : 'lazy'} />
+                    ))}
+                  </a>
+                  <div class="project__body">
+                    <span class="eyebrow">{p.client}</span>
+                    <h3 class="h4"><a href={en ? `/en/work/${p.slug}/` : `/realisations/${p.slug}/`}>{en ? p.en.title : p.title}</a></h3>
+                    <p class="body-s muted-dark">{en ? p.en.short : p.short}</p>
+                    <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+                    <a class="project__more" href={en ? `/en/work/${p.slug}/` : `/realisations/${p.slug}/`}>{t.work.more} <Icon name="arrow-right" size={16} /></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div class="projects__nav">
+              <button class="projects__btn" type="button" data-carousel-prev aria-label={t.work.prev}><Icon name="arrow-right" size={18} /></button>
+              <button class="projects__btn" type="button" data-carousel-next aria-label={t.work.next}><Icon name="arrow-right" size={18} /></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section testimonials">
+        <div class="wrap">
+          <div class="heading heading--center">
+            <span class="eyebrow">{t.testimonials.eyebrow}</span>
+            <h2 class="h2">{t.testimonials.h2}</h2>
+          </div>
+          <div class="testimonials__grid testimonials__grid--single">
+            <figure class="card quote">
+              <Icon name="quote" size={32} class="c-brand" />
+              <blockquote>{t.testimonials.quote}</blockquote>
+              <figcaption><Image src={michael} alt="" width={96} height={96} /><span><strong>Michaël Fournier</strong><span class="body-s">Android Team Leader · Lydia Solutions</span></span></figcaption>
+            </figure>
+          </div>
+          <p class="body-s muted center refs">{t.testimonials.refs}</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section surface faq" id="faq">
+        <div class="wrap faq__grid">
+          <div class="heading">
+            <span class="eyebrow">{t.faq.eyebrow}</span>
+            <h2 class="h2">{t.faq.h2}</h2>
+            <p class="lead">{t.faq.lead}</p>
+            <a class="btn btn--light" href="#contact" style="width:fit-content">{t.faq.ask} <Icon name="arrow-right" size={18} /></a>
+          </div>
+          <div class="faq__list">
+            {t.faq.items.map(([q, a], i) => (
+              <details open={i === 0}>
+                <summary><span class="h4">{q}</span><Icon name="plus" class="faq__icon" /></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section dark contact" id="contact" data-section="5">
+        <div class="wrap contact__grid">
+          <div class="contact__copy">
+            <span class="pill pill--dark"><i class="dot"></i>{t.contact.pill}</span>
+            <h2 class="h1">{t.contact.h2a}<br />{t.contact.h2b}</h2>
+            <p class="muted-dark">{t.contact.lead}</p>
+            <ul class="direct">
+              <li><Icon name="mail" size={18} class="c-accent" /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+              <li><Icon name="phone" size={18} class="c-accent" /><a href={`tel:${BUSINESS.phoneE164}`}>{PHONE}</a></li>
+              <li><Icon name="linkedin" size={18} class="c-accent" /><a href={LINKEDIN} target="_blank" rel="noopener">in/tiago-dicquemare-freelance</a></li>
+              <li><Icon name="globe" size={18} class="c-accent" />{t.contact.where}</li>
+            </ul>
+          </div>
+          <form class="form" data-form novalidate action="/api/contact.php" method="post">
+            <h3 class="h3">{t.contact.formTitle}</h3>
+            <fieldset class="seg">
+              <legend class="visually-hidden">{t.contact.typeLegend}</legend>
+              {PROJECT_TYPES.map((value, i) => (
+                <label><input type="radio" name="type" value={value} checked={i === 0} /><span>{t.contact.types[i]}</span></label>
+              ))}
+            </fieldset>
+            <div class="form__row">
+              <label class="field"><span>{t.contact.name}</span><input name="name" autocomplete="name" placeholder={t.contact.namePh} required /></label>
+              <label class="field"><span>{t.contact.email}</span><input name="email" type="email" autocomplete="email" placeholder={t.contact.emailPh} required /></label>
+            </div>
+            <label class="field"><span>{t.contact.company}</span><input name="company" placeholder={t.contact.companyPh} /></label>
+            <div class="hp" aria-hidden="true"><label>{t.contact.website} <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <input type="hidden" name="ts" data-form-ts />
+            <input type="hidden" name="lang" value={lang} />
+            <label class="field"><span>{t.contact.message}</span><textarea name="message" rows="4" placeholder={t.contact.messagePh} required></textarea></label>
+            <button class="btn btn--primary btn--block" type="submit">{t.contact.send} <Icon name="arrow-right" size={18} /></button>
+            <p class="form__status body-s" data-form-status role="status"></p>
+            <a class="form__alt" href={CALENDLY} target="_blank" rel="noopener" data-calendly>{t.contact.alt}</a>
+          </form>
+          <div class="stage stage--contact">
+            <div class="phone-slot" data-slot="5" data-screen="booking" style="--rot:4deg;--scale:1">
+              <Phone screens={['booking']} class="phone--static" lang={lang} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer dark">
+      <div class="wrap footer__top">
+        <div>
+          <p class="h3 footer__brand"><Logo size={40} class="brand__logo" />Dicquemare Solution</p>
+          <p class="body-s muted-dark">{t.footer.tagline}</p>
+          <address class="body-s muted-dark footer__address">{BUSINESS.name} · {fullAddress} · <a href={`tel:${BUSINESS.phoneE164}`}>{PHONE}</a></address>
+        </div>
+        <div><span class="eyebrow eyebrow--muted">{t.footer.navigation}</span>{t.nav.map(([l, h]) => <a href={h}>{l}</a>)}</div>
+        <div><span class="eyebrow eyebrow--muted">{t.footer.contact}</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={`tel:${BUSINESS.phoneE164}`}>{PHONE}</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a><a href={BUSINESS.malt} target="_blank" rel="noopener">Malt</a></div>
+        <div><span class="eyebrow eyebrow--muted">{t.footer.expertise}</span>{expertise.map(([l, h]) => <a href={h}>{l}</a>)}</div>
+        <div><span class="eyebrow eyebrow--muted">{t.footer.resources}</span><a href={CV_FR} target="_blank" rel="noopener" hreflang="fr">{t.footer.cvFr}</a><a href={CV} target="_blank" rel="noopener" hreflang="en">{t.footer.cvEn}</a>{en ? <a href="/" hreflang="fr">Version française</a> : <a href="/en/" hreflang="en">English version</a>}</div>
+      </div>
+      <div class="wrap footer__bottom mono-s muted-dark">
+        <span>© 2026 Dicquemare Solution · <a href={en ? '/en/legal-notice/' : '/mentions-legales/'}>{en ? 'Legal notice' : 'Mentions légales'}</a></span><span>{t.footer.credit}</span>
+      </div>
+    </footer>
+
+    <div class="sticky-cta" data-sticky-cta aria-hidden="true">
+      <Image src={tiago} alt="" width={72} height={72} />
+      <span><strong>{t.sticky.title}</strong><span class="mono-s muted-dark">{t.sticky.sub}</span></span>
+      <a class="btn btn--accent" href={CALENDLY} target="_blank" rel="noopener" data-calendly tabindex="-1">{t.sticky.cta}</a>
+    </div>
+
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
