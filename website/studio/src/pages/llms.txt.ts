@@ -1,7 +1,8 @@
 // llms.txt (https://llmstxt.org): a plain summary of the studio for AI assistants. Facts come from data/studio.ts and business.ts.
 import type { APIRoute } from 'astro';
 import { BUSINESS, LEGAL, fullAddress } from '../../../src/data/business';
-import { EXPERTISES, FAQ, FREELANCE_SITE, METHOD, MODEL, OFFERS, STUDIO, STUDIO_SITE, WORK } from '../data/studio';
+import { EXPERTISES, FAQ, FREELANCE_SITE, METHOD, MODEL, OFFERS, STUDIO, STUDIO_SITE } from '../data/studio';
+import { cases } from '../data/cases';
 
 export const GET: APIRoute = () => {
   const text = `# ${STUDIO.name}
@@ -29,8 +30,8 @@ ${METHOD.steps.map(([n, t, b, d]) => `${n}. **${t}** (${d}) — ${b}`).join('\n'
 ## Formules (prix de départ, HT)
 ${OFFERS.items.map((o) => `- **${o.tag}** — ${o.title} : à partir de ${o.price}. ${o.desc}`).join('\n')}
 
-## Réalisations
-${WORK.items.map((w) => `- **${w.title}** (${w.client}) — ${w.body}`).join('\n')}
+## Réalisations (études de cas)
+${cases.map((c) => `- [${c.title}](${STUDIO_SITE}/realisations/${c.slug}/) — ${c.summary} Réalisé par ${c.by}`).join('\n')}
 
 ## Questions fréquentes
 ${FAQ.items.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}

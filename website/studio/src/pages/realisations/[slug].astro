@@ -1,0 +1,101 @@
+---
+// One studio case study. Content: data/cases.ts (text) + src/data/projects.ts (screenshots, metrics, stack, stores).
+import { Image } from 'astro:assets';
+import Studio from '../../layouts/Studio.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import Icon from '../../../../src/components/Icon.astro';
+import { cases, type StudioCase } from '../../data/cases';
+import { STUDIO, STUDIO_SITE } from '../../data/studio';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: StudioCase };
+const p = c.p;
+const url = `${STUDIO_SITE}/realisations/${c.slug}/`;
+const stores = [p.stores.appStore, p.stores.playStore].filter((x): x is string => !!x);
+const others = cases.filter((x) => x.slug !== c.slug).slice(0, 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork', '@id': `${url}#case`, name: c.title, headline: c.title, description: c.summary, url, inLanguage: 'fr-FR',
+      keywords: [...p.tags, ...c.services].join(', '),
+      creator: { '@id': `${STUDIO_SITE}/#business` },
+      author: { '@id': 'https://tiago.dicquemare-solution.fr/#tiago' },
+      about: { '@type': 'SoftwareApplication', name: p.client.split(' · ')[0], operatingSystem: stores.length > 1 ? 'iOS, Android' : 'Android', applicationCategory: 'MobileApplication', ...(stores.length ? { url: stores[0], sameAs: stores } : {}) },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${STUDIO_SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${STUDIO_SITE}/realisations/` },
+      { '@type': 'ListItem', position: 3, name: c.title, item: url },
+    ] },
+  ],
+};
+---
+
+<Studio title={`${c.title} — étude de cas | Dicquemare Solution, studio mobile à Marseille`} description={c.summary} path={`/realisations/${c.slug}/`} jsonLd={jsonLd}>
+  <section class="section dark s-page-hero s-case-hero">
+    <div class="wrap s-case-hero__grid">
+      <div class="heading">
+        <a class="mono-s s-back" href="/realisations/"><Icon name="arrow-right" size={14} /> Toutes les réalisations</a>
+        <span class="eyebrow">{c.sector}</span>
+        <h1 class="h1">{c.title}</h1>
+        <p class="lead">{c.summary}</p>
+        <div class="s-case__metrics">
+          {p.metrics.map(([v, l]) => <div><strong>{v}</strong><span class="mono-s muted-dark">{l}</span></div>)}
+        </div>
+      </div>
+      <div class="s-shots" style={`background:${p.accent}`}>
+        {p.shots.slice(0, 3).map((shot, i) => (
+          <Image src={shot} alt={i === 0 ? p.shotsAlt : ''} widths={[200, 300, 400]} sizes="(max-width: 720px) 40vw, 200px" loading="eager" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap s-case-body">
+      <article class="s-case-text">
+        <h2 class="h3">Le contexte</h2>
+        <p>{c.context}</p>
+        <h2 class="h3">Ce que nous avons fait</h2>
+        <ul class="checks">
+          {c.done.map((d) => <li><span class="check"><Icon name="check" size={12} /></span>{d}</li>)}
+        </ul>
+        <h2 class="h3">Les résultats</h2>
+        <p>{c.results}</p>
+      </article>
+      <aside class="s-case-facts">
+        <dl>
+          <dt class="eyebrow">Réalisé par</dt><dd>{c.by}</dd>
+          <dt class="eyebrow">Expertises</dt><dd>{c.services.join(' · ')}</dd>
+          <dt class="eyebrow">Stack</dt><dd class="mono-s">{p.stack}</dd>
+          {stores.length > 0 && <><dt class="eyebrow">Sur les stores</dt><dd class="s-stores">
+            {p.stores.appStore && <a href={p.stores.appStore} target="_blank" rel="noopener">App Store</a>}
+            {p.stores.playStore && <a href={p.stores.playStore} target="_blank" rel="noopener">Google Play</a>}
+          </dd></>}
+        </dl>
+        <a class="btn btn--primary btn--block" href="/#contact">Un projet similaire ? <Icon name="arrow-right" size={18} /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap s-stack">
+      <div class="heading"><span class="eyebrow">Autres réalisations</span><h2 class="h2">D’autres apps en production</h2></div>
+      <div class="cards-3">{others.map((o) => <CaseCard c={o} />)}</div>
+    </div>
+  </section>
+
+  <section class="section s-cta">
+    <div class="wrap s-cta__inner">
+      <h2 class="h2">Parlons de votre projet</h2>
+      <p class="lead">Lancement, reprise ou évolution d’une app : devis détaillé sous 48 h.</p>
+      <div class="row">
+        <a class="btn btn--primary" href="/#contact">Demander un devis <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--light" href={STUDIO.calendly} target="_blank" rel="noopener" data-calendly>Réserver un appel</a>
+      </div>
+    </div>
+  </section>
+</Studio>

@@ -1,9 +1,12 @@
 // sitemap.xml of the studio site. Add new pages to PAGES.
 import type { APIRoute } from 'astro';
 import { STUDIO_SITE } from '../data/studio';
+import { cases } from '../data/cases';
 
 const PAGES: { path: string; priority: number; changefreq: string }[] = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
+  { path: '/realisations/', priority: 0.8, changefreq: 'monthly' },
+  ...cases.map((c) => ({ path: `/realisations/${c.slug}/`, priority: 0.7, changefreq: 'monthly' })),
   { path: '/mentions-legales/', priority: 0.2, changefreq: 'yearly' },
   { path: '/llms.txt', priority: 0.3, changefreq: 'monthly' },
 ];

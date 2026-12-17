@@ -115,29 +115,6 @@ export const METHOD = {
 export const WORK = {
   eyebrow: 'Réalisations',
   h2: 'Des apps en production, utilisées tous les jours.',
-  items: [
-    {
-      client: 'LinkFan · M. Pokora · Flutter',
-      title: 'L’app officielle de M. Pokora',
-      body: 'Réseau social privé où plus de 1 000 fans paient chaque mois : contenus exclusifs, chat et lives in-app. App white-label, une build par artiste.',
-      metrics: [['1 000+', 'fans payants / mois'], ['2 stores', 'iOS & Android']],
-      stack: 'Flutter · Dart · Node.js · CI self-hosted',
-    },
-    {
-      client: 'Wisecure · Produit complet',
-      title: 'Un produit complet, de l’UI au serveur',
-      body: 'App client, app agents et dashboard admin. Nouvelle UI dans Figma, architecture Flutter assainie, backend migré de Firebase vers NestJS.',
-      metrics: [['2 apps', '+ dashboard admin'], ['NestJS', 'migré depuis Firebase']],
-      stack: 'Flutter · NestJS · Prisma · Stripe · Docker',
-    },
-    {
-      client: 'Fintech · Android',
-      title: 'Une fintech à 7M+ utilisateurs',
-      body: 'Au sein d’une squad de 15 : comptes, abonnements et sécurité (reconnaissance faciale, auth SIM, 2FA), et transition de marque livrée en 3 mois.',
-      metrics: [['7M+', 'utilisateurs'], ['3 mois', 'transition']],
-      stack: 'Kotlin · Compose · KMM',
-    },
-  ],
 };
 
 export const OFFERS = {

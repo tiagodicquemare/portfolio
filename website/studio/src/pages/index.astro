@@ -5,6 +5,8 @@ import Studio from '../layouts/Studio.astro';
 import Icon from '../../../src/components/Icon.astro';
 import tiago from '../../../src/assets/tiago.png';
 import { studioGraph } from '../data/schema';
+import CaseCard from '../components/CaseCard.astro';
+import { featured } from '../data/cases';
 import { COMMITMENTS, CONTACT, EXPERTISES, FAQ, HERO, META, METHOD, MODEL, OFFERS, PROJECT_TYPES, STATS, STUDIO, WORK } from '../data/studio';
 ---
 
@@ -127,22 +129,15 @@ import { COMMITMENTS, CONTACT, EXPERTISES, FAQ, HERO, META, METHOD, MODEL, OFFER
   <!-- WORK -->
   <section class="section dark" id="realisations" data-section="realisations">
     <div class="wrap s-stack">
-      <div class="heading">
-        <span class="eyebrow">{WORK.eyebrow}</span>
-        <h2 class="h2">{WORK.h2}</h2>
+      <div class="s-head-row">
+        <div class="heading">
+          <span class="eyebrow">{WORK.eyebrow}</span>
+          <h2 class="h2">{WORK.h2}</h2>
+        </div>
+        <a class="btn btn--accent" href="/realisations/">Toutes nos réalisations <Icon name="arrow-right" size={18} /></a>
       </div>
       <div class="cards-3">
-        {WORK.items.map((w) => (
-          <article class="s-case">
-            <span class="eyebrow">{w.client}</span>
-            <h3 class="h3">{w.title}</h3>
-            <p class="body-s muted-dark">{w.body}</p>
-            <div class="s-case__metrics">
-              {w.metrics.map(([v, l]) => <div><strong>{v}</strong><span class="mono-s muted-dark">{l}</span></div>)}
-            </div>
-            <span class="mono-s muted-dark">{w.stack}</span>
-          </article>
-        ))}
+        {featured.map((c) => <CaseCard c={c} />)}
       </div>
     </div>
   </section>

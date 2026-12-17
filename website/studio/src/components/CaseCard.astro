@@ -1,0 +1,24 @@
+---
+// Case card (studio home and /realisations/): screenshots strip + sector, title, summary, metrics. Whole card is a link.
+import { Image } from 'astro:assets';
+import Icon from '../../../src/components/Icon.astro';
+import type { StudioCase } from '../data/cases';
+
+interface Props { c: StudioCase; eager?: boolean }
+const { c, eager = false } = Astro.props;
+---
+
+<article class="s-case">
+  <div class="s-case__media" style={`background:${c.p.accent}`} aria-hidden="true">
+    {c.p.shots.slice(0, 2).map((shot) => (
+      <Image src={shot} alt="" widths={[160, 240, 320]} sizes="160px" loading={eager ? 'eager' : 'lazy'} />
+    ))}
+  </div>
+  <span class="eyebrow">{c.sector}</span>
+  <h3 class="h3"><a class="s-case__link" href={`/realisations/${c.slug}/`}>{c.title}</a></h3>
+  <p class="body-s muted-dark">{c.summary}</p>
+  <div class="s-case__metrics">
+    {c.p.metrics.map(([v, l]) => <div><strong>{v}</strong><span class="mono-s muted-dark">{l}</span></div>)}
+  </div>
+  <span class="s-case__more">Voir l’étude de cas <Icon name="arrow-right" size={16} /></span>
+</article>

@@ -1,0 +1,54 @@
+---
+// All studio case studies.
+import Studio from '../../layouts/Studio.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import Icon from '../../../../src/components/Icon.astro';
+import { cases } from '../../data/cases';
+import { STUDIO, STUDIO_SITE } from '../../data/studio';
+
+const url = `${STUDIO_SITE}/realisations/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage', '@id': `${url}#page`, url, name: 'Réalisations du studio Dicquemare Solution', inLanguage: 'fr-FR',
+      isPartOf: { '@id': `${STUDIO_SITE}/#website` }, about: { '@id': `${STUDIO_SITE}/#business` },
+      mainEntity: { '@type': 'ItemList', itemListElement: cases.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${STUDIO_SITE}/realisations/${c.slug}/`, name: c.title })) },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${STUDIO_SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: url },
+    ] },
+  ],
+};
+---
+
+<Studio
+  title="Réalisations : applications mobiles iOS & Android | Dicquemare Solution, studio à Marseille"
+  description="Études de cas du studio Dicquemare Solution : l’app officielle de M. Pokora, BeOnStage, MJ Fleet, Wisecure, VMB Academy. Applications iOS et Android en production, de la conception à la maintenance."
+  path="/realisations/"
+  jsonLd={jsonLd}
+>
+  <section class="section dark s-page-hero">
+    <div class="wrap heading">
+      <span class="eyebrow">Réalisations</span>
+      <h1 class="h1">Des apps en production, utilisées tous les jours.</h1>
+      <p class="lead">Lancements, reprises d’applications instables, produits complets avec backend : quelques projets menés par le studio.</p>
+    </div>
+  </section>
+  <section class="section dark s-page-body">
+    <div class="wrap cards-3 s-cases">
+      {cases.map((c, i) => <CaseCard c={c} eager={i < 3} />)}
+    </div>
+  </section>
+  <section class="section s-cta">
+    <div class="wrap s-cta__inner">
+      <h2 class="h2">Un projet similaire ?</h2>
+      <p class="lead">Décrivez-nous votre besoin : devis détaillé sous 48 h.</p>
+      <div class="row">
+        <a class="btn btn--primary" href="/#contact">Demander un devis <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn--light" href={STUDIO.calendly} target="_blank" rel="noopener" data-calendly>Réserver un appel</a>
+      </div>
+    </div>
+  </section>
+</Studio>
