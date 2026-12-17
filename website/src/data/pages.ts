@@ -4,6 +4,9 @@
 import { PRICES } from './business';
 import { projects } from './projects';
 
+// "À partir de 4 000 € HT" -> "à partir de 4 000 € HT": lowercase only the first letter, keep "HT".
+const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export type Section = { h2: string; paras?: string[]; bullets?: string[] };
 export type Page = {
   path: string; // with leading and trailing slash
@@ -50,9 +53,9 @@ export const pages: Page[] = [
       {
         h2: 'Ce que je fais pour les entreprises de Marseille et de PACA',
         bullets: [
-          `Créer une nouvelle app iOS & Android (offre Launch) : une première version sur les stores en 2 à 4 semaines, ${P.Launch.label.toLowerCase()} (autour de 8 000 € HT pour une app plus complète, en 4 à 8 semaines).`,
-          `Publier et maintenir votre app chaque mois (offre Run) : mises à jour iOS, Android et SDK, suivi des crashs, correctifs, ${P.Run.label.toLowerCase()}.`,
-          `Auditer et reprendre une app existante (offre Rescue) : ${P.Rescue.label.toLowerCase()}, puis stabilisation sans tout réécrire.`,
+          `Créer une nouvelle app iOS & Android (offre Launch) : une première version sur les stores en 2 à 4 semaines, ${lc(P.Launch.label)} (autour de 8 000 € HT pour une app plus complète, en 4 à 8 semaines).`,
+          `Publier et maintenir votre app chaque mois (offre Run) : mises à jour iOS, Android et SDK, suivi des crashs, correctifs, ${lc(P.Run.label)}.`,
+          `Auditer et reprendre une app existante (offre Rescue) : ${lc(P.Rescue.label)}, puis stabilisation sans tout réécrire.`,
           'Développer le backend derrière votre app (Node.js / NestJS, Firebase ou Supabase) et l’héberger chez Hetzner ou OVH avec Coolify.',
           'En complément de votre app : un site ou une web app en Flutter Web ou React Native.',
         ],
@@ -233,7 +236,7 @@ export const pages: Page[] = [
     h1: 'Créer votre application mobile, de zéro aux stores',
     metaTitle: `Création d'application mobile iOS & Android · ${P.Launch.label} | Dicquemare Solution`,
     description: `Offre Launch : nouvelle app iOS & Android en Flutter ou natif, des maquettes Figma jusqu'à l'App Store et Google Play en 2 à 4 semaines. ${P.Launch.label} ; autour de 8 000 € HT pour une app plus complète.`,
-    summary: `L'offre Launch crée votre application iOS & Android, des maquettes Figma jusqu'à la publication sur l'App Store et Google Play. Une première version sort en 2 à 4 semaines, ${P.Launch.label.toLowerCase()} ; une app plus complète, en 4 à 8 semaines, se situe plutôt autour de 8 000 € HT. Devis détaillé après un appel de 30 minutes.`,
+    summary: `L'offre Launch crée votre application iOS & Android, des maquettes Figma jusqu'à la publication sur l'App Store et Google Play. Une première version sort en 2 à 4 semaines, ${lc(P.Launch.label)} ; une app plus complète, en 4 à 8 semaines, se situe plutôt autour de 8 000 € HT. Devis détaillé après un appel de 30 minutes.`,
     serviceType: "Création d'application mobile",
     sections: [
       {
@@ -265,9 +268,9 @@ export const pages: Page[] = [
     ],
     projects: ['beonstage-reseau-social-musique', 'vmb-academy-app-entrainement'],
     faq: [
-      ['Combien de temps pour lancer mon app ?', `2 à 4 semaines pour une première version publiée (${P.Launch.label.toLowerCase()}), avec une version testable dès la première semaine. Pour une app plus complète, comptez 4 à 8 semaines et plutôt autour de 8 000 € HT.`],
+      ['Combien de temps pour lancer mon app ?', `2 à 4 semaines pour une première version publiée (${lc(P.Launch.label)}), avec une version testable dès la première semaine. Pour une app plus complète, comptez 4 à 8 semaines et plutôt autour de 8 000 € HT.`],
       ['Qui possède le code ?', 'Vous. Le code, les comptes stores et les accès sont à votre nom.'],
-      ['Et après la mise en ligne ?', `L'offre Run prend le relais : releases, mises à jour iOS / Android et correctifs, ${P.Run.label.toLowerCase()}.`],
+      ['Et après la mise en ligne ?', `L'offre Run prend le relais : releases, mises à jour iOS / Android et correctifs, ${lc(P.Run.label)}.`],
     ],
   },
   {
@@ -302,7 +305,7 @@ export const pages: Page[] = [
     ],
     projects: ['mj-fleet-app-terrain-assainissement', 'app-m-pokora-linkfan'],
     faq: [
-      ['Pouvez-vous maintenir une app que vous n’avez pas développée ?', `Oui. On commence en général par un audit (offre Rescue, ${P.Rescue.label.toLowerCase()}) pour connaître l'état de l'app.`],
+      ['Pouvez-vous maintenir une app que vous n’avez pas développée ?', `Oui. On commence en général par un audit (offre Rescue, ${lc(P.Rescue.label)}) pour connaître l'état de l'app.`],
       ['Y a-t-il un engagement ?', 'Le format et la durée sont fixés ensemble au devis.'],
       ['Où est hébergée la chaîne de publication ?', 'Dans votre environnement, ou entièrement gérée par moi : c’est vous qui choisissez.'],
     ],
