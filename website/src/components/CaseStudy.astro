@@ -26,19 +26,26 @@ const stores = [p.stores.appStore, p.stores.playStore].filter((x): x is string =
 
 // Short FAQ (marked up as FAQPage), built only from the facts above: role, period, stack, store listings, offers.
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const stack = (c.stack ?? p.stack).split(' · ').join(', ');
-const storeNames = [p.stores.appStore && 'App Store', p.stores.playStore && 'Google Play'].filter(Boolean).join(en ? ' and ' : ' et ');
+// The role already says "(freelance)": drop the "Mission freelance, " prefix of the period to avoid repeating it.
+const period = c.period.replace(/^(Mission freelance|Freelance mission), /, '');
+// English month names keep their capital ("June 2026"); only "Since …" is lowercased mid-sentence.
+const periodInSentence = en && !/^Since\b/.test(period) ? period : lcFirst(period);
+// The stack line also lists features (live video, in-app purchases): keep only technologies in the FAQ answer.
+const FEATURES = new Set(['Lives vidéo', 'Achats in-app', 'Vidéo', 'Live video', 'In-app purchases', 'Video']);
+const stack = (c.stack ?? p.stack).split(' · ').filter((x) => !FEATURES.has(x)).join(', ');
+const storesEn = [p.stores.appStore && 'the App Store', p.stores.playStore && 'Google Play'].filter(Boolean).join(' and ');
+const storesFr = [p.stores.appStore && "l'App Store", p.stores.playStore && 'Google Play'].filter(Boolean).join(' et ');
 const faq: [string, string][] = en
   ? [
-      [`What was Tiago Dicquemare's role on ${p.app}?`, `${c.role}, ${lcFirst(c.period)}.`],
-      [`Which technologies is ${p.app} built with?`, `${stack}.`],
-      ...(storeNames ? ([[`Where can I download ${p.app}?`, `On the ${storeNames}.`]] as [string, string][]) : []),
+      [`What was Tiago Dicquemare's role on ${p.app}?`, `${c.role}, ${periodInSentence}.`],
+      [`Which technologies is the ${p.app} app built with?`, `${stack}.`],
+      ...(storesEn ? ([[`Where can I download ${p.app}?`, `On ${storesEn}.`]] as [string, string][]) : []),
       ['Can you build a similar app for my company?', `Yes. I build iOS & Android apps from scratch (Launch, from €${PRICES.Launch.amount.toLocaleString('en-GB')} excl. VAT), maintain them every month (Run, from €${PRICES.Run.amount} excl. VAT per month) or take over an existing app (Rescue, audit from €${PRICES.Rescue.amount} excl. VAT). It starts with a free 30-minute call.`],
     ]
   : [
-      [`Quel a été le rôle de Tiago Dicquemare sur ${p.app} ?`, `${c.role}, ${lcFirst(c.period)}.`],
-      [`Avec quelles technologies ${p.app} est-elle développée ?`, `${stack}.`],
-      ...(storeNames ? ([[`Où télécharger ${p.app} ?`, `Sur ${p.stores.appStore ? "l'App Store" : ''}${p.stores.appStore && p.stores.playStore ? ' et ' : ''}${p.stores.playStore ? 'Google Play' : ''}.`]] as [string, string][]) : []),
+      [`Quel a été le rôle de Tiago Dicquemare sur ${p.app} ?`, `${c.role}, ${periodInSentence}.`],
+      [`Avec quelles technologies l'app ${p.app} est-elle développée ?`, `${stack}.`],
+      ...(storesFr ? ([[`Où télécharger ${p.app} ?`, `Sur ${storesFr}.`]] as [string, string][]) : []),
       ['Pouvez-vous développer une app similaire pour mon entreprise ?', `Oui. Je crée des apps iOS & Android de zéro (offre Launch, ${lcFirst(PRICES.Launch.label)}), je les maintiens chaque mois (offre Run, ${lcFirst(PRICES.Run.label)}) ou je reprends une app existante (offre Rescue, ${lcFirst(PRICES.Rescue.label)}). Tout commence par un appel de 30 minutes, gratuit.`],
     ];
 
