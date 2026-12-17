@@ -20,6 +20,7 @@ import bos2 from '../assets/beonstage-2.jpg';
 
 export type Project = {
   slug: string;
+  app: string; // app name used in the case page FAQ (same in FR and EN)
   client: string; // eyebrow
   title: string;
   short: string; // 1-2 lines on the card
@@ -41,6 +42,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'app-m-pokora-linkfan',
+    app: 'M. Pokora (LinkFan)',
     client: 'LinkFan · M. Pokora · Flutter',
     title: "L'app officielle de M. Pokora",
     short: 'Club de fans privé et payant : contenus exclusifs, lives, chat et playlists.',
@@ -64,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'beonstage-reseau-social-musique',
+    app: 'BeOnStage',
     client: 'BeOnStage · MyJungly · Flutter',
     title: 'Le réseau social des artistes de demain',
     short: 'Artistes, fans et pros de la musique : vidéos, classements et mise en relation avec les labels.',
@@ -87,6 +90,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mj-fleet-app-terrain-assainissement',
+    app: 'MJ Fleet',
     client: 'MJ Fleet · Android',
     title: "L'app terrain des entreprises d'assainissement",
     short: 'Missions, rapports, scans QR et cartes pour les équipes terrain partout en France, même hors-ligne.',
@@ -110,6 +114,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vmb-academy-app-entrainement',
+    app: 'VMB Academy',
     client: 'VMB Academy · Flutter',
     title: "L'app d'entraînement des sportifs de haut niveau",
     short: "Construite de zéro et publiée sur l'App Store et Google Play en un mois.",
@@ -132,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'lydia-sumeria-fintech-android',
+    app: 'Lydia / Sumeria',
     client: 'Lydia / Sumeria · Android',
     title: 'La fintech aux 7M+ utilisateurs',
     short: 'Comptes, abonnements et sécurité (reconnaissance faciale, 2FA) dans une squad de 15.',
@@ -154,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wisecure-app-securite',
+    app: 'Wisecure',
     client: 'Wisecure · Product & Tech Owner',
     title: "Un produit complet, de l'UI au serveur",
     short: 'App client, app agents et dashboard admin : nouvelle UI et backend NestJS.',

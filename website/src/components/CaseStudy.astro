@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import Content from '../layouts/Content.astro';
-import { BUSINESS, SITE, ORG_ID } from '../data/business';
+import { BUSINESS, SITE, ORG_ID, PRICES } from '../data/business';
 import { projects, type Project } from '../data/projects';
 
 interface Props {
@@ -18,11 +18,29 @@ const url = `${SITE}${path}`;
 const c = en ? { ...p, ...p.en } : p; // localized fields
 const home = en ? '/en/' : '/';
 const t = en
-  ? { back: 'All work', cta: 'A similar project? Let’s talk', project: 'The project', role: 'Role', period: 'Period', stack: 'Stack', basedLabel: 'Based in', based: 'Marseille, France · remote across France, Europe & Canada', more: 'More work', moreTitle: 'Other apps in production', home: 'Home', work: 'Work', suffix: 'AI-native mobile developer in Marseille, France' }
-  : { back: 'Toutes les réalisations', cta: 'Un projet similaire ? Parlons-en', project: 'Le projet', role: 'Rôle', period: 'Période', stack: 'Stack', basedLabel: 'Basé à', based: 'Marseille · missions partout en France et au Canada', more: 'Autres réalisations', moreTitle: "D'autres apps en production", home: 'Accueil', work: 'Réalisations', suffix: 'développeur mobile AI-native à Marseille' };
+  ? { back: 'All work', cta: 'A similar project? Let’s talk', project: 'The project', role: 'Role', period: 'Period', stack: 'Stack', basedLabel: 'Based in', based: 'Marseille, France · remote across France, Europe & Canada', faq: 'FAQ', more: 'More work', moreTitle: 'Other apps in production', home: 'Home', work: 'Work', suffix: 'AI-native mobile developer in Marseille, France' }
+  : { back: 'Toutes les réalisations', cta: 'Un projet similaire ? Parlons-en', project: 'Le projet', role: 'Rôle', period: 'Période', stack: 'Stack', basedLabel: 'Basé à', based: 'Marseille · missions partout en France et au Canada', faq: 'Questions fréquentes', more: 'Autres réalisations', moreTitle: "D'autres apps en production", home: 'Accueil', work: 'Réalisations', suffix: 'développeur mobile AI-native à Marseille' };
 const title = `${c.title} — ${p.client.split(' · ')[0]} | ${BUSINESS.name}, ${t.suffix}`;
 const others = projects.filter((x) => x.slug !== p.slug);
 const stores = [p.stores.appStore, p.stores.playStore].filter((x): x is string => !!x);
+
+// Short FAQ (marked up as FAQPage), built only from the facts above: role, period, stack, store listings, offers.
+const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const stack = (c.stack ?? p.stack).split(' · ').join(', ');
+const storeNames = [p.stores.appStore && 'App Store', p.stores.playStore && 'Google Play'].filter(Boolean).join(en ? ' and ' : ' et ');
+const faq: [string, string][] = en
+  ? [
+      [`What was Tiago Dicquemare's role on ${p.app}?`, `${c.role}, ${lcFirst(c.period)}.`],
+      [`Which technologies is ${p.app} built with?`, `${stack}.`],
+      ...(storeNames ? ([[`Where can I download ${p.app}?`, `On the ${storeNames}.`]] as [string, string][]) : []),
+      ['Can you build a similar app for my company?', `Yes. I build iOS & Android apps from scratch (Launch, from €${PRICES.Launch.amount.toLocaleString('en-GB')} excl. VAT), maintain them every month (Run, from €${PRICES.Run.amount} excl. VAT per month) or take over an existing app (Rescue, audit from €${PRICES.Rescue.amount} excl. VAT). It starts with a free 30-minute call.`],
+    ]
+  : [
+      [`Quel a été le rôle de Tiago Dicquemare sur ${p.app} ?`, `${c.role}, ${lcFirst(c.period)}.`],
+      [`Avec quelles technologies ${p.app} est-elle développée ?`, `${stack}.`],
+      ...(storeNames ? ([[`Où télécharger ${p.app} ?`, `Sur ${p.stores.appStore ? "l'App Store" : ''}${p.stores.appStore && p.stores.playStore ? ' et ' : ''}${p.stores.playStore ? 'Google Play' : ''}.`]] as [string, string][]) : []),
+      ['Pouvez-vous développer une app similaire pour mon entreprise ?', `Oui. Je crée des apps iOS & Android de zéro (offre Launch, ${lcFirst(PRICES.Launch.label)}), je les maintiens chaque mois (offre Run, ${lcFirst(PRICES.Run.label)}) ou je reprends une app existante (offre Rescue, ${lcFirst(PRICES.Rescue.label)}). Tout commence par un appel de 30 minutes, gratuit.`],
+    ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -40,6 +58,7 @@ const jsonLd = {
       creator: { '@id': ORG_ID },
       about: { '@type': 'SoftwareApplication', name: p.client.split(' · ').slice(0, 2).join(' · '), operatingSystem: 'iOS, Android', applicationCategory: 'MobileApplication', ...(stores.length ? { url: stores[0], sameAs: stores } : {}) },
     },
+    { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -90,6 +109,20 @@ const jsonLd = {
         <div><span class="eyebrow">{t.stack}</span><p>{c.stack}</p></div>
         <div><span class="eyebrow">{t.basedLabel}</span><p>{t.based}</p></div>
       </aside>
+    </div>
+  </section>
+
+  <section class="section surface case-faq">
+    <div class="wrap">
+      <section class="content-section content-faq">
+        <h2 class="h3">{t.faq}</h2>
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
     </div>
   </section>
 
